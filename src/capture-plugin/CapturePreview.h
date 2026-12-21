@@ -38,7 +38,11 @@
 //     over it likewise (win::bringToFront: the launcher, the clipboard). --frames: the screen
 //     every 60 ms (frame-*.jpg; they show the user's windows, never into the repository).
 //     --long-panel [--english|--russian]: the long screenshot's action strip off the screen,
-//     every hint in turn (long-panel-*.png); none may be cut short in its two lines.
+//     every hint in turn (long-panel-*.png); none may be cut short in its two lines, nor
+//     beside 截到这里 (long-panel-cut*.png), which leaves the strip its size.
+//     --collage [--english|--russian] --app-dir <dir>: the 拼图 window (#802) off the screen,
+//     empty, with three pictures down and across, each background, a notice, at its narrowest
+//     and too long to make (collage-*.png); its footer's words whole and its buttons inside it.
 //   --preview-capture-settings <folder> [--english] [--dark] [--scale 1.5]
 //     Real settings QML at minimum width; checks the full-screen toggle,
 //     binding and persistence in a temporary profile. Registers no hotkeys.
@@ -54,14 +58,23 @@
 //     the panel that narrow.
 //
 //   WinShunCapture.exe --preview-long-capture <folder> --renderer d3d11 [--scale 1.5]
-//     [--up|--both|--auto|--interactive] [--copy|--save|--pin|--cancel] [--edge] [--fill] [--black-in-frames] [--bitblt] [--square] [--idle] [--again] [--reselect] [--english] [--dark]
+//     [--up|--both|--auto|--interactive] [--copy|--save|--save-as [--dialog-cancelled]|--pin|--cancel] [--by-key] [--edge] [--fill] [--black-in-frames] [--bitblt] [--square] [--idle] [--again] [--reselect] [--cut] [--page <png>] [--english] [--dark]
 //     Generated scrolling content through the real Capture/LongCapture WGC
 //     path. Checks complete output, fixed bars, immediate finish and cleanup.
 //     Interactive mode accepts real wheel input; Enter finishes, Esc cancels.
+//     --save-as: 另存为… under the real pointer (it takes the mouse for a moment) while the taskbar
+//     has the keys; the picker must come up in front, and is answered with saved-as.png
+//     (--dialog-cancelled: with Cancel, and the picture must open for editing instead).
+//     --by-key: Ctrl+S instead of the button; with --save-as no save folder is chosen and it must
+//     ask, with --save one is and it must save straight into it (#194, as in the capture).
 //     --idle: what a capture keeps for the next one is given back while this
 //     long capture runs; --again: also between one before it and this one.
 //     --reselect (GitHub #794): first over too narrow an area, then 改选区: the capture back with
 //     that area, nothing of the strip in its picture (reselect.png), its edge dragged, started again.
+//     --cut: scrolled too far and back, 截到这里 under the real pointer (it takes the mouse for a
+//     moment): its words and the preview's shade (cut-*.png, cut-interface.png the whole of it), then
+//     the picture ends there (--up: starts). --page <png>: a real page instead of the generated one
+//     (the posters), the region's width at this scale; its top 40 logical px stay as the header.
 //     --fill: the selection as tall as the screen, the panel inside it at
 //     its top (GitHub #519); the page must come out whole all the same, also
 //     with --black-in-frames (our left-out windows drawn black in pictures,

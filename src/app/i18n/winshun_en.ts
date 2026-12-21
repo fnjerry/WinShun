@@ -1967,6 +1967,10 @@
         <source>加入收藏夹</source>
         <translation>Add to favorites</translation>
     </message>
+    <message>
+        <source>%1，在托盘里</source>
+        <translation>%1, in the tray</translation>
+    </message>
 </context>
 <context>
     <name>BuiltinCard</name>
@@ -15038,6 +15042,13 @@ Double-click grip: expand/collapse search panel</translation>
     <message>
         <source>%1 · 有新版本 %2</source>
         <translation>%1 · %2 available</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1 · %n 个插件有新版本</source>
+        <translation>
+            <numerusform>%1 · %n plugin has a newer version</numerusform>
+            <numerusform>%1 · %n plugins have newer versions</numerusform>
+        </translation>
     </message>
     <message>
         <source>保持唤醒（到 %1）</source>

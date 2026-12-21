@@ -53,11 +53,33 @@ enum MenuCommand {
     ShowAllGroupsCommand,
     CopyFileCommand,
     HangCommand,
-    FrameCommand
+    FrameCommand,
+    CollageCommand
 };
 
 constexpr int kMoveGroupBase = 1000;
 constexpr int kSwitchGroupBase = 2000;
+constexpr int kOpacityBase = 3000; // + the tenths, 1 to 10 (Ctrl+wheel's steps)
+
+// 透明度: the steps most wanted, and the pin's own when the wheel put it between them.
+shell::MenuItem opacityMenu(int percent)
+{
+    const QString name = PinManager::tr("透明度");
+    shell::MenuItem menu {0, percent < 100 ? PinManager::tr("透明度 %1%").arg(percent) : name};
+    menu.glyph = u"ph:drop-half"_s;
+    std::vector<int> steps {100, 80, 60, 40, 20};
+    if (std::ranges::find(steps, percent) == steps.end()) {
+        steps.push_back(percent);
+        std::ranges::sort(steps, std::greater {});
+    }
+    for (const int step : steps)
+        menu.children.push_back({kOpacityBase + step / 10, u"%1%"_s.arg(step), step == percent});
+    menu.children.push_back(shell::MenuItem::separator());
+    shell::MenuItem wheel {0, PinManager::tr("按住 Ctrl 滚动滚轮可微调"), false, false};
+    wheel.secondary = true;
+    menu.children.push_back(std::move(wheel));
+    return menu;
+}
 
 shell::MenuItem command(int id, QString text, char16_t glyph, bool checked = false, bool enabled = true)
 {
@@ -161,6 +183,7 @@ PinWindow* PinManager::add(const QImage& image, QPoint origin, bool screenshot, 
     host.ocr = [this](PinWindow* pin) { readWords(pin); };
     host.ocrCopy = [this](PinWindow* pin) { copyWords(pin); };
     host.hang = [this](PinWindow* pin) { hang(pin); };
+    host.collage = [this](PinWindow* pin) { collage(pin); };
     host.formula = [this](PinWindow* pin) {
         if (m_callbacks.formula)
             m_callbacks.formula(pin->readableImage(), pin->pictureRect());
@@ -675,6 +698,12 @@ void PinManager::hang(PinWindow* pin)
         m_callbacks.hang(pin->image(), pin->project());
 }
 
+void PinManager::collage(PinWindow* pin)
+{
+    if (m_callbacks.collage && !pin->image().isNull())
+        m_callbacks.collage(pin->image(), pin->pictureRect());
+}
+
 void PinManager::showMenu(PinWindow* pin, POINT at)
 {
     const bool ocrAvailable = m_callbacks.ocrAvailable && m_callbacks.ocrAvailable();
@@ -747,6 +776,11 @@ void PinManager::showMenu(PinWindow* pin, POINT at)
         onLine.glyph = u"ph:coat-hanger"_s;
         items.push_back(std::move(onLine));
     }
+    if (m_callbacks.collage) { // 拼图 (#802): with other pictures into one
+        shell::MenuItem together {CollageCommand, tr("加入拼图") + hint(KeyAction::PinCollage)};
+        together.glyph = u"ph:images"_s;
+        items.push_back(std::move(together));
+    }
     const bool hasSource = !pin->sourcePath().isEmpty();
     if (hasSource) {
         items.push_back(command(SaveSourceCommand,
@@ -797,6 +831,7 @@ void PinManager::showMenu(PinWindow* pin, POINT at)
         shell::MenuItem frame {FrameCommand, tr("边框和阴影"), pin->framed()};
         frame.glyph = u"ph:square"_s;
         items.push_back(std::move(frame));
+        items.push_back(opacityMenu(static_cast<int>(std::lround(pin->opacity() * 100))));
     } else {
         items.push_back(command(ExpandCommand, tr("展开"), 0xE740));
         items.push_back(shell::MenuItem::separator());
@@ -833,6 +868,9 @@ void PinManager::showMenu(PinWindow* pin, POINT at)
         break;
     case HangCommand:
         hang(pin);
+        break;
+    case CollageCommand:
+        collage(pin);
         break;
     case SaveSourceCommand:
         if (!pin->sourcePath().isEmpty()) {
@@ -977,6 +1015,8 @@ void PinManager::showMenu(PinWindow* pin, POINT at)
             movePinToGroup(pin, groupList[static_cast<std::size_t>(chosen - kMoveGroupBase)].id);
         } else if (chosen >= kSwitchGroupBase && chosen < kSwitchGroupBase + static_cast<int>(groupList.size())) {
             switchGroup(groupList[static_cast<std::size_t>(chosen - kSwitchGroupBase)].id);
+        } else if (chosen > kOpacityBase && chosen <= kOpacityBase + 10) {
+            pin->setOpacity((chosen - kOpacityBase) / 10.0);
         }
         break;
     }

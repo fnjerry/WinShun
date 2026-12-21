@@ -14,6 +14,7 @@
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFile>
+#include <QFileInfo>
 #include <QGuiApplication>
 #include <QPainter>
 #include <QPixmap>
@@ -30,6 +31,7 @@
 #include <dwmapi.h>
 
 #include <algorithm>
+#include <atomic>
 #include <memory>
 #include <string_view>
 #include <thread>
@@ -158,7 +160,20 @@ int runLongCapture(const QStringList& args)
     QImage head = image(header, QColor("#e7edf5"));
     QImage body = image(bodyHeight, Qt::white);
     QImage foot = image(footer, QColor("#dae2ec"));
-    {
+    // --page <picture> (the posters): a real page as wide as the region at
+    // this scale; its first rows, as tall as the header, the bar that stays,
+    // the rest scrolling under it, its last row's colour below its end.
+    QImage page;
+    if (const int at = args.indexOf(u"--page"_s); at >= 0) {
+        page = QImage(args.value(at + 1)).convertToFormat(QImage::Format_RGB32);
+        if (page.width() != pixels || page.height() <= head.height()) {
+            qWarning("long capture: --page needs a picture %d px wide", pixels);
+            return 3;
+        }
+        head = page.copy(0, 0, pixels, head.height());
+        body.fill(page.pixel(0, page.height() - 1));
+        QPainter(&body).drawImage(0, 0, page.copy(0, head.height(), pixels, std::min(body.height(), page.height() - head.height())));
+    } else {
         QPainter painter(&head);
         painter.setFont(QFont(u"Segoe UI"_s, -1, QFont::DemiBold));
         QFont font = painter.font();
@@ -166,7 +181,7 @@ int runLongCapture(const QStringList& args)
         painter.setFont(font);
         painter.drawText(QPointF(16 * dpr, 26 * dpr), u"WinShun · scrolling capture verification"_s);
     }
-    {
+    if (page.isNull()) {
         QPainter painter(&body);
         QFont font(u"Segoe UI"_s);
         font.setPixelSize(qRound(16 * dpr));
@@ -350,6 +365,7 @@ int runLongCapture(const QStringList& args)
     int givenBack = 0; // a capture's end trims the graphics, then (--idle) lets go of them
     callbacks.graphicsReleased = [&] { ++givenBack; };
     Capture capture(&engine, std::move(callbacks));
+    capture.setSaveDirect(args.contains(u"--save"_s)); // a save folder chosen (saveFolder above), as for 保存
     // --idle, --again (GitHub #791): what a capture keeps for the next one,
     // given back after 2 minutes of none, goes after 0.2 s here: while this
     // long capture runs, and (--again) between one before it and this one.
@@ -539,7 +555,7 @@ int runLongCapture(const QStringList& args)
     check(!controller->horizontal(), "up and down must be the default");
     // --turn: 横向 chosen on the panel; without it, sideways is for the engine to see.
     const QSize controlSize = panel->size();
-    for (const auto* name : {"longCaptureDirection", "longCaptureSpeed", "longCaptureReselect", "longCapturePin", "longCaptureSave", "longCaptureDone", "longCaptureCancel", "longCaptureCopy"}) {
+    for (const auto* name : {"longCaptureDirection", "longCaptureSpeed", "longCaptureReselect", "longCapturePin", "longCaptureSave", "longCaptureSaveAs", "longCaptureDone", "longCaptureCancel", "longCaptureCopy"}) {
         auto* button = panel->findChild<QQuickItem*>(QString::fromLatin1(name));
         check(button && button->isVisible() && button->isEnabled(), "output and mode buttons must remain visible during capture");
     }
@@ -662,7 +678,100 @@ int runLongCapture(const QStringList& args)
         QCoreApplication::sendEvent(panel, &press);
         QCoreApplication::sendEvent(panel, &release);
     };
-    const auto interfacePicture = [&] {
+    // --save-as [--dialog-cancelled]: 另存为… under the real pointer, with the
+    // keys at another program's window (the taskbar), as when the page is
+    // another program's. The picker must come up in front; it is answered
+    // from a thread of its own, the GUI thread waiting in the picker's loop:
+    // a file name typed in and Save, or Cancel (the picture kept for editing).
+    // --by-key: the save key (Ctrl+S) pressed instead of a button: with
+    // --save-as no save folder is chosen and it must ask as 另存为… does; with
+    // --save one is, and it must save straight into it (#194, as the capture).
+    const bool saveAs = args.contains(u"--save-as"_s);
+    const bool byKey = args.contains(u"--by-key"_s);
+    const bool dialogCancelled = saveAs && args.contains(u"--dialog-cancelled"_s);
+    const QString savedAs = QDir::toNativeSeparators(out.filePath(u"saved-as.png"_s));
+    struct Answer { std::atomic_bool asked {false}; std::atomic_bool inFront {false}; } answer;
+    std::jthread answering;
+    const auto pressSaveKey = [] {
+        INPUT keys[4] {};
+        for (INPUT& key : keys)
+            key.type = INPUT_KEYBOARD;
+        keys[0].ki.wVk = keys[3].ki.wVk = VK_CONTROL;
+        keys[1].ki.wVk = keys[2].ki.wVk = 'S';
+        keys[2].ki.dwFlags = keys[3].ki.dwFlags = KEYEVENTF_KEYUP;
+        ::SendInput(4, keys, sizeof(INPUT));
+    };
+    const auto saveAsForReal = [&] {
+        auto* button = panel->findChild<QQuickItem*>(u"longCaptureSaveAs"_s);
+        if (!button) { check(false, "missing 另存为… button"); return; }
+        QFile::remove(savedAs);
+        const HWND taskbar = ::FindWindowW(L"Shell_TrayWnd", nullptr);
+        if (taskbar)
+            ::SetForegroundWindow(taskbar);
+        pump(100);
+        check(taskbar && ::GetForegroundWindow() == taskbar, "the taskbar must have the keys before 另存为… is asked for");
+        POINT at {}, was {};
+        if (!byKey) {
+            const QPointF middle = button->mapToScene(QPointF(button->width() / 2, button->height() / 2)) * panel->devicePixelRatio();
+            at = {LONG(middle.x()), LONG(middle.y())};
+            ::ClientToScreen(reinterpret_cast<HWND>(panel->winId()), &at);
+            ::GetCursorPos(&was);
+            ::SetCursorPos(at.x, at.y);
+            pump(150);
+            if (::WindowFromPoint(at) != reinterpret_cast<HWND>(panel->winId())) {
+                ::SetCursorPos(was.x, was.y);
+                check(false, "the pointer must be on the strip to click 另存为…");
+                return;
+            }
+        }
+        answering = std::jthread([&answer, savedAs, dialogCancelled](std::stop_token stop) {
+            for (int i = 0; i < 1500 && !stop.stop_requested(); ++i, ::Sleep(10)) {
+                HWND dialog = nullptr;
+                ::EnumWindows([](HWND window, LPARAM found) -> BOOL {
+                    DWORD pid = 0;
+                    wchar_t name[16] {};
+                    ::GetWindowThreadProcessId(window, &pid);
+                    if (pid != ::GetCurrentProcessId() || !::IsWindowVisible(window) || !::GetClassNameW(window, name, 16)
+                        || std::wstring_view(name) != L"#32770")
+                        return TRUE;
+                    *reinterpret_cast<HWND*>(found) = window;
+                    return FALSE;
+                }, reinterpret_cast<LPARAM>(&dialog));
+                if (!dialog)
+                    continue;
+                // Ready once its file name box has the keys.
+                HWND box = nullptr;
+                for (int j = 0; j < 300 && !box && !stop.stop_requested(); ++j, ::Sleep(10)) {
+                    GUITHREADINFO info {sizeof info};
+                    wchar_t name[16] {};
+                    if (::GetGUIThreadInfo(::GetWindowThreadProcessId(dialog, nullptr), &info) && info.hwndFocus
+                        && ::GetClassNameW(info.hwndFocus, name, 16) && std::wstring_view(name) == L"Edit")
+                        box = info.hwndFocus;
+                }
+                answer.inFront = ::GetForegroundWindow() == dialog;
+                answer.asked = true;
+                if (dialogCancelled || !box) {
+                    ::PostMessageW(dialog, WM_COMMAND, MAKEWPARAM(IDCANCEL, BN_CLICKED), 0);
+                    return;
+                }
+                ::SendMessageW(box, WM_SETTEXT, 0, reinterpret_cast<LPARAM>(savedAs.utf16()));
+                ::PostMessageW(dialog, WM_COMMAND, MAKEWPARAM(IDOK, BN_CLICKED), 0);
+                return;
+            }
+        });
+        if (byKey) {
+            pressSaveKey();
+            return;
+        }
+        INPUT clicks[2] {};
+        clicks[0].type = clicks[1].type = INPUT_MOUSE;
+        clicks[0].mi.dwFlags = MOUSEEVENTF_LEFTDOWN;
+        clicks[1].mi.dwFlags = MOUSEEVENTF_LEFTUP;
+        ::SendInput(2, clicks, sizeof(INPUT));
+        ::Sleep(100); // taken by the panel's window before the pointer goes back
+        ::SetCursorPos(was.x, was.y);
+    };
+    const auto interfacePicture = [&](const QString& name) {
         // A developer-only photograph of this generated fixture and its real
         // chrome. The border strips lie outside the recorded region and the
         // panel is left out of the frames while it covers the region; clear
@@ -693,7 +802,7 @@ int runLongCapture(const QStringList& args)
         for (const auto& entry : chrome)
             if (entry.affinity != WDA_NONE) ::SetWindowDisplayAffinity(entry.window, entry.affinity);
         const QRect picture(origin.x, origin.y, qRound(fixture->width() * dpr), qRound(fixture->height() * dpr));
-        check(desktop.copy(picture).save(out.filePath(u"interface.png"_s)), "save actual selection and controls");
+        check(desktop.copy(picture).save(out.filePath(name)), "save actual selection and controls");
     };
     if (sideways && args.contains(u"--turn"_s)) {
         // A real click (SendInput): in the heading's row, where the panel is
@@ -780,19 +889,82 @@ int runLongCapture(const QStringList& args)
         } else {
             for (int y = 120; y <= 1440; y += 120) move(y);
         }
+        // --cut: scrolled too far and back, 截到这里 under a real pointer: it
+        // says what it does and the preview shades that, then the picture
+        // ends (with --up: starts) with what the region shows.
+        const bool cutting = args.contains(u"--cut"_s) && !both;
+        if (cutting) {
+            const int back = up ? 360 : 960;
+            const int past = qRound((up ? back - nearest : farthest - back) * dpr);
+            for (int y = up ? nearest + 120 : farthest - 120; up ? y <= back : y >= back; y += up ? 120 : -120) {
+                fixture->setProperty("scrollY", y);
+                pump(150);
+            }
+            for (int i = 0; i < 200 && controller->pastView() == 0; ++i) pump(10);
+            qInfo("long capture: %d px past the view, %d expected", controller->pastView(), past);
+            check(controller->pastView() == past, "截到这里 must be offered with what lies past the view");
+            auto* button = panel->findChild<QQuickItem*>(u"longCaptureCut"_s);
+            if (!button || !button->isVisible()) { qWarning("long capture: no 截到这里 button"); return 3; }
+            panel->grabWindow().save(out.filePath(u"cut-strip.png"_s));
+            const QPointF middle = button->mapToScene(QPointF(button->width() / 2, button->height() / 2)) * panel->devicePixelRatio();
+            POINT at {LONG(middle.x()), LONG(middle.y())};
+            ::ClientToScreen(reinterpret_cast<HWND>(panel->winId()), &at);
+            POINT was {};
+            ::GetCursorPos(&was);
+            ::SetCursorPos(at.x, at.y);
+            pump(200);
+            const auto* words = stripHint(panel);
+            check(words && words->property("text") == panel->property("cutHint"), "what 截到这里 does must be said while the pointer is on it");
+            // What goes, not the bar at that end: it stays (the footer, or --up the header).
+            const auto* shade = preview ? preview->findChild<QQuickItem*>(u"longCaptureCutShade"_s) : nullptr;
+            const auto* picture = preview ? preview->findChild<QQuickItem*>(u"longCapturePreviewImage"_s) : nullptr;
+            const QSize shown = controller->previewSize();
+            const double scale = sideways ? double(shown.height()) / region.height() : double(shown.width()) / region.width();
+            const int length = sideways ? shown.width() : shown.height();
+            const int from = qRound(qRound((up ? header : footer) * dpr) * scale);
+            const int to = std::min(length, qRound((qRound((up ? header : footer) * dpr) + past) * scale));
+            const double wantedFrom = (up ? from : length - to) / dpr, wantedLength = (to - from) / dpr;
+            const double shadedFrom = shade && picture ? (sideways ? shade->x() - picture->x() : shade->y() - picture->y()) : -1;
+            const double shaded = shade ? (sideways ? shade->width() : shade->height()) : 0;
+            qInfo("long capture: %.1f px shaded in the preview from %.1f, %.1f from %.1f expected", shaded, shadedFrom, wantedLength, wantedFrom);
+            check(shade && picture && shade->isVisible() && std::abs(shaded - wantedLength) < 0.01 && std::abs(shadedFrom - wantedFrom) < 0.01,
+                "the preview must shade what 截到这里 takes off, the bar at that end left as it is");
+            panel->grabWindow().save(out.filePath(u"cut-hover-strip.png"_s));
+            if (preview) preview->grabWindow().save(out.filePath(u"cut-hover-preview.png"_s));
+            interfacePicture(u"cut-interface.png"_s);
+            INPUT clicks[2] {};
+            clicks[0].type = clicks[1].type = INPUT_MOUSE;
+            clicks[0].mi.dwFlags = MOUSEEVENTF_LEFTDOWN;
+            clicks[1].mi.dwFlags = MOUSEEVENTF_LEFTUP;
+            const int before = controller->pictureHeight();
+            ::SendInput(2, clicks, sizeof(INPUT));
+            for (int i = 0; i < 200 && controller->pictureHeight() != before - past; ++i) pump(10);
+            pump(150);
+            ::SetCursorPos(was.x, was.y);
+            pump(100);
+            qInfo("long capture: cut from %d to %d px", before, controller->pictureHeight());
+            check(controller->pictureHeight() == before - past && controller->pastView() == 0 && !button->isVisible(),
+                "截到这里 must take off what lay past the view, and go");
+            (up ? nearest : farthest) = back;
+            if (preview) preview->grabWindow().save(out.filePath(u"cut-preview.png"_s));
+        }
         panel->grabWindow().save(out.filePath(u"panel.png"_s));
         if (preview && preview->isVisible()) preview->grabWindow().save(out.filePath(u"preview.png"_s));
-        interfacePicture();
+        interfacePicture(u"interface.png"_s);
         if (previewOver)
             dragPreviewOff();
         check(panel->size() == controlSize, "status changes must not move or resize the action strip");
         saveDiagnostics(*controller);
         if (args.contains(u"--cancel"_s)) clickAction("longCaptureCancel");
         else {
-            if (!up && !both) move(1560, 20);
+            if (!up && !both && !cutting) move(1560, 20);
             if (args.contains(u"--copy"_s)) clickAction("longCaptureCopy");
-            else if (args.contains(u"--save"_s)) clickAction("longCaptureSave");
+            else if (args.contains(u"--save"_s)) {
+                if (byKey) pressSaveKey();
+                else clickAction("longCaptureSave");
+            }
             else if (args.contains(u"--pin"_s)) clickAction("longCapturePin");
+            else if (saveAs) saveAsForReal();
             else clickAction("longCaptureDone");
         }
     }
@@ -828,8 +1000,22 @@ int runLongCapture(const QStringList& args)
         }
     }
     check(copied == args.contains(u"--copy"_s), "copy button must use the copy callback");
-    check(edited == (!args.contains(u"--copy"_s) && !args.contains(u"--save"_s)
-        && !args.contains(u"--pin"_s) && !args.contains(u"--cancel"_s)), "only Edit opens the editor");
+    if (saveAs) {
+        for (int i = 0; i < 500 && !answer.asked; ++i) pump(10);
+        if (answering.joinable()) answering.join();
+        check(answer.asked, "另存为… must ask where");
+        check(answer.inFront, "the picker must come up in front of the program that had the keys");
+        if (!dialogCancelled) {
+            for (int i = 0; i < 300 && !fileSaved; ++i) pump(10);
+            const QImage saved(savedAs);
+            qInfo("long capture: saved as %ls, %d x %d", qUtf16Printable(savedAs), saved.width(), saved.height());
+            check(fileSaved && saved.size() == result.size(), "另存为… must write the long picture where it was told");
+        } else {
+            check(!QFileInfo::exists(savedAs), "a cancelled 另存为… must write nothing");
+        }
+    }
+    check(edited == (!args.contains(u"--copy"_s) && !args.contains(u"--save"_s) && !args.contains(u"--pin"_s)
+        && !args.contains(u"--cancel"_s) && (!saveAs || dialogCancelled)), "only Edit, or 另存为… cancelled, opens the editor");
     if (args.contains(u"--save"_s)) {
         for (int i = 0; i < 300 && !fileSaved; ++i) pump(10);
         check(fileSaved, "save must complete before the test ends");

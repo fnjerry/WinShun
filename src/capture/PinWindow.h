@@ -74,6 +74,7 @@ public:
         std::function<void(PinWindow*)> ocrCopy; // Shift+C: read and copy all words in this picture (#423)
         std::function<void(PinWindow*)> formula; // Shift+F: the formula in this picture
         std::function<void(PinWindow*)> hang; // F4: this picture onto the 晾衣绳
+        std::function<void(PinWindow*)> collage; // Alt+D: this picture into the 拼图 window (#802)
         std::function<bool()> dark; // the border's grey
         std::function<QColor()> accent; // a fill that carries white words
         // The 界面风格's (Theme.windowEdge, Theme.controlRadius in logical px);
@@ -155,6 +156,8 @@ public:
     double dpr() const { return m_dpi / 96.0; }
     double zoom() const { return m_zoom; }
     double opacity() const { return m_opacity; }
+    // 10 %–100 %, from Ctrl+wheel or its menu's 透明度; a full pin says the percent beside it.
+    void setOpacity(double opacity);
     bool topmost() const { return m_topmost; }
     bool clickThrough() const { return m_clickThrough; }
     // Taken with the screen capture (copied, it is a screenshot in the

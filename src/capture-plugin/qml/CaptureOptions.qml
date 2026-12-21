@@ -50,6 +50,7 @@ Column {
         { value: "save", text: qsTr("保存") },
         { value: "pin", text: qsTr("贴图") },
         { value: "hang", text: qsTr("挂到晾衣绳") },
+        { value: "collage", text: qsTr("加入拼图") },
         { value: "ocr", text: qsTr("识别文字") },
         { value: "ocrcopy", text: qsTr("识别文字并复制") },
         { value: "ocrsearch", text: qsTr("识别文字并搜索") },
@@ -545,6 +546,11 @@ Column {
                         capture: true
                         title: qsTranslate("ws::capture::CaptureKeys", "挂到晾衣绳")
                     }
+                    KeyRow { // #802: into the 拼图 window, with others into one picture
+                        keyId: "Collage"
+                        capture: true
+                        title: qsTranslate("ws::capture::CaptureKeys", "加入拼图")
+                    }
                     KeyRow { // GitHub #758: toggle captured mouse cursor per capture
                         keyId: "Cursor"
                         capture: true
@@ -566,6 +572,7 @@ Column {
                             { id: "PinCopy", name: QT_TRANSLATE_NOOP("ws::capture::CaptureKeys", "复制") },
                             { id: "PinSave", name: QT_TRANSLATE_NOOP("ws::capture::CaptureKeys", "保存") },
                             { id: "PinHang", name: QT_TRANSLATE_NOOP("ws::capture::CaptureKeys", "挂到晾衣绳") },
+                            { id: "PinCollage", name: QT_TRANSLATE_NOOP("ws::capture::CaptureKeys", "加入拼图") },
                             { id: "PinEdit", name: QT_TRANSLATE_NOOP("ws::capture::CaptureKeys", "编辑") },
                             { id: "PinOcr", name: QT_TRANSLATE_NOOP("ws::capture::CaptureKeys", "识别文字") },
                             { id: "PinOcrCopy", name: QT_TRANSLATE_NOOP("ws::capture::CaptureKeys", "复制全部文字") },
@@ -1069,7 +1076,7 @@ Column {
                     width: parent.width
                     title: qsTr("框选后的鼠标操作")
                     glyph: "" // Mouse
-                    note: qsTr("选好区域后使用以下动作。标注时右键撤回当前笔画，其他鼠标动作暂停；Esc 可取消选区、重新框选。")
+                    note: qsTr("选好区域后，或鼠标框住窗口时，使用以下动作；还没选区时右键退出截图。标注时右键撤回当前笔画，其他鼠标动作暂停；Esc 可取消选区、重新框选。")
                           + "\n" + qsTr("识别出的文字可直接复制、送到 Win顺 搜索，或用网页搜索列表中的第一个网站查询。")
 
                     Repeater {

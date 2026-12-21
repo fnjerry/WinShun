@@ -87,7 +87,7 @@
 | 小工具 | `= 1+2*3` 计算（只打 `=` 列出算过的账），`12 inch to cm` 换算，`#ff8800` 颜色，还有时间戳、UUID、Base64、哈希 | 随包 |
 | 结束进程 | `kill 进程名` | 随包 |
 | [系统开关](docs/使用说明.md#系统开关) | 深色模式、蓝牙、WLAN、音量等一键切换：`关蓝牙`、`静音`、`音量 30`、`保持唤醒 1小时`；还有 `关机`、`重启`、`锁屏`（关机、重启要先确认，可单独关掉） | 随包，默认关 |
-| [截图与录屏](docs/使用说明.md#截图) | 截图、标注、打码、聚光灯、长截图、贴图（可分组）、截图翻译、录屏和 GIF、演示白板 | 随安装包附带，插件库更新 |
+| [截图与录屏](docs/使用说明.md#截图) | 截图、标注、打码、聚光灯、长截图、拼图、贴图（可分组）、截图翻译、录屏和 GIF、演示白板 | 随安装包附带，插件库更新 |
 | [图片文字搜索](docs/使用说明.md#图片文字搜索) | 搜图片和扫描件里的字，或 `ocr 关键词` | 插件库 |
 | [按意思找](docs/使用说明.md#ai-与模型) | `? 去年报销的规定`，不记得原词也能按意思找到文档 | 插件库 |
 | [翻译](docs/使用说明.md#ai-与模型) | `tr 句子` 翻译，`dict 单词` 查离线英汉词典，`dict ねこ` 查离线日英词典，`aidict 单词` 用 AI 解释；在线翻译默认用智谱 GLM 免费模型，截图翻译也用它 | 插件库 |
@@ -208,35 +208,32 @@ winget install LingCore.WinShun
 
 ### 最近更新
 
+**0.99.16**
+
+- 🧩 **拼图**（截图与录屏 1.2.0，#802）：截图时按 `Alt+D`，几张截图、贴图拼成一张，竖着排、横着排、留白和背景都能调，再复制、保存或贴图。
+- 💾 **长截图可以另存为**；🔔 **插件有新版本，不打开设置也能知道**，托盘图标上有小红点；🔗 刚复制的长链接也能填进搜索框（#171）；关机被取消后插件不再被停用。
+
+详见 [0.99.16 发布说明](docs/release-notes/v0.99.16.md)。
+
+**0.99.15**
+
+- ✂️ **长截图滚过头了，点“截到这里”**（截图与录屏 1.1.99）：往回滚到想要的结尾，点一下就去掉多出来的那段，鼠标停在按钮上时预览里先压暗给你看。
+- 🪟 **贴图的右键菜单里能调透明度**；🖱️ **还没框选时，鼠标中键、侧键也能对鼠标下的窗口执行设好的动作**，和按 Enter 一样；🎄 圣诞、春节主题切换范围时角上的图片不再跟着变。
+
+详见 [0.99.15 发布说明](docs/release-notes/v0.99.15.md)。
+
+**0.99.14**
+
+- ⚡ **切到“应用”不再顿一下**：界面停住的时间从 15–17 毫秒降到 5 毫秒左右，应用图标切走后也留着，下次直接用。
+
+详见 [0.99.14 发布说明](docs/release-notes/v0.99.14.md)。
+
 **0.99.13**
 
 - 🎄 **节日主题切换更顺**：圣诞、春节完整主题下切换搜索范围不再闪灰，抖动也少了很多，其他主题的展开动画同样更整齐；🔳 **截图工具条的二维码按钮有码才出现**（截图与录屏 1.1.98），斜的、小的码也能认出来。
 - 🧠 **图标缓存更合理**（#798）：按真实大小计算，同样的内存能多留不少图标；截图结束后不再留着整屏画面（约 16 MB）。
 
-详见 [0.99.13 发布说明](docs/release-notes/v0.99.13.md)。
-
-**0.99.12**
-
-- 🎨 **截图标注可调透明度、工具条支持默认收起第二行、长截图新增改选区与编辑入口**（#793、#794、#796，截图与录屏 1.1.97）；⌨️ **空格预览与搜索框预览支持键盘滚动、翻页与图片缩放**（#795）。
-- ⚡ **启动提速与任务栏搜索框轻量化**：多线程预读文件、粗体字不再遍历系统字体，任务栏搜索框改由 CPU 绘制不再占 Direct3D 设备；搜索超限时中途早停（#797），截图闲置后首帧更快。
-- 💴 **数字金额转人民币财务大写**（内置计算器、鼠标手势 2.12.5）；🎄 新增圣诞与春节限时节日彩蛋（按日期自动生效、节后恢复，可随时关闭）。
-
-详见 [0.99.12 发布说明](docs/release-notes/v0.99.12.md)。
-
-**0.99.11**
-
-- 📐 **截图标注自动对齐**（截图与录屏 1.1.96）：画框、挪框时靠近别的框就对齐，也会变得一样大，按住 `Alt` 不对齐；✂️ **编辑图片的裁剪标记更显眼**，拖四角或四边就能裁剪。
-- 🛠️ **自定义命令没填工作文件夹时，在程序自己所在的文件夹里运行**，和直接打开它一样；🖥️ **修复空格预览在酷呆桌面 2 的盒子里看错文件**。
-
-详见 [0.99.11 发布说明](docs/release-notes/v0.99.11.md)。
-
-**0.99.10**
-
-- 🎨 **设置里换的界面风格、界面大小和圆角马上用到搜索框**，不用重启；🖼️ **修复截图闲置后再开长截图崩溃**（#791，截图与录屏 1.1.95）；📋 **剪贴板记录远程桌面里复制的内容**（#788、#694）。
-- 🛡️ **文件被杀毒、备份软件占用时不再当成空的**：设置、收藏和贴图不会因此丢失；另修复设置窗口最大化跑到左上角、笔记本休眠后半夜被唤醒（#760）、本地模型“只用 CPU”仍卡在显卡驱动（#733）。
-- 📁 **常用的文件夹排在最前**（#784）；🧰 **截图工具条同类按钮可以合在一起**（#790，默认关）、识别文字宽图上下对照（#779）；记录无痕窗口里的复制（#789，默认关）；文件夹菜单按住 `Ctrl+Shift` 以管理员身份打开终端（#170）。
-
-详见 [0.99.10 发布说明](docs/release-notes/v0.99.10.md)。以往版本见 [Releases](https://github.com/LingCore/WinShun/releases)。
+详见 [0.99.13 发布说明](docs/release-notes/v0.99.13.md)。以往版本见 [Releases](https://github.com/LingCore/WinShun/releases)。
 
 
 
@@ -287,7 +284,7 @@ Listary、PowerToys 的“查找鼠标”默认也用双击 Ctrl，关掉其中�
 - **匿名统计**：每天最多一次告诉 lcstp.com 这台电脑在用 Win顺，用来统计用户数。只发送电脑标识的单向哈希（不能还原，也对不上作者的其他软件）、版本号和 Windows 版本（设置 › 常规 › 发送匿名统计，可以关）。打开“拾穗计划”页时从 lcstp.com 取各个作品的用户数。
 - **下载更新**：你点“下载并安装”后，经第三方镜像或 GitHub 下载安装包，并用 SHA-256 校验。
 - **网站图标**：第一次显示某个网页搜索或书签时，取一次那个网站的图标。
-- **插件库**：打开设置里的“插件库”页、点“刷新”或安装插件时，取列表和插件；开着“自动更新插件”时每天、Win顺 升级后和更新 Win顺 时检查已装插件有没有新版（可以关）。从旧版升级时，以前开着、现在不再随 Win顺 自带的插件（截图与录屏、翻译等）也从插件库取一次。
+- **插件库**：打开设置里的“插件库”页、点“刷新”或安装插件时，取列表和插件；开着“自动检查更新”或“自动更新插件”时检查已装插件有没有新版：每小时问一次列表变了没有（没变时只回几百字节），变了、每天、Win顺 升级后和更新 Win顺 时取列表（两个都关就不查）。从旧版升级时，以前开着、现在不再随 Win顺 自带的插件（截图与录屏、翻译等）也从插件库取一次。
 - **识别模型**：你选择下载时（图片文字识别的增强模型、公式识别模型），从 GitHub、ModelScope 或 Hugging Face（先走国内镜像）下载，并用 SHA-256 校验；图片只在本机识别，不上传。
 - **搜索建议**：在网站关键词后打字时，把这些字发给那个网站取搜索建议（不打关键词时一个字也不发，可以关）。
 - **你自己选的服务**：“按意思找”插件选了云服务时，把文档的文字发给你选的服务商；用“翻译”插件时，把要翻译的句子发给你填的翻译服务。
@@ -377,7 +374,7 @@ Some plugins come with WinShun; the rest are installed when you want them from *
 | Tools | `= 1+2*3` calculator (`=` alone lists past sums), `12 inch to cm`, `#ff8800` colors, timestamps, UUID, Base64, hashes | Bundled |
 | Kill | `kill process` | Bundled |
 | System switches | Dark mode, Bluetooth, WLAN, volume and more in one step: `bluetooth off`, `mute`, `volume 30`, `awake 1h`; also `shutdown`, `restart` and `lock` (shut down and restart ask first; can be turned off alone) | Bundled, off by default |
-| [Screenshot and recording](docs/features.en.md#screenshots-and-recording) | Capture, mark up, redact, spotlight, scrolling screenshots, pins (in groups), translating a capture in place, MP4 and GIF recording, presenter and whiteboard | Comes with the setup; updated from the plugin library |
+| [Screenshot and recording](docs/features.en.md#screenshots-and-recording) | Capture, mark up, redact, spotlight, scrolling screenshots, collages, pins (in groups), translating a capture in place, MP4 and GIF recording, presenter and whiteboard | Comes with the setup; updated from the plugin library |
 | Image text search | Search the words in pictures and scans, or `ocr words` | Plugin library |
 | Search by meaning | `? last year's expense rules` | Plugin library |
 | Translate | `tr sentence` to translate, `dict word`, `dict 银行` and `dict ねこ` for offline English, Chinese and Japanese dictionaries, `aidict word` for AI explanations; screenshot translation uses the configured translation service | Plugin library |
@@ -498,35 +495,32 @@ Standard and portable packages install enhanced text recognition on demand. Open
 
 ### What's new
 
+**0.99.16**
+
+- 🧩 **Collage** (Screenshot and recording 1.2.0, #802): press `Alt+D` in a capture to lay several screenshots and pins out as one picture, down or across, with the space and background you like, then copy, save or pin it.
+- 💾 **Save as for long screenshots**; 🔔 **plugin updates noticed without opening the settings**, with the dot on the tray icon; 🔗 a long link just copied fills the search box too (#171); a shutdown called off no longer leaves plugins turned off.
+
+See the [0.99.16 release notes](docs/release-notes/v0.99.16.md).
+
+**0.99.15**
+
+- ✂️ **Scrolled too far in a long screenshot? Cut here** (Screenshot and recording 1.1.99): scroll back to where it should end and one click drops the extra; with the pointer on the button the preview darkens it first.
+- 🪟 **Opacity in a pin's menu**; 🖱️ **before you select an area, the middle and side mouse buttons act on the window under the pointer**, as Enter does; 🎄 in the Christmas and Spring Festival themes the corner pictures no longer change as you switch scope.
+
+See the [0.99.15 release notes](docs/release-notes/v0.99.15.md).
+
+**0.99.14**
+
+- ⚡ **No pause when you switch to Apps**: the window stops for about 5 ms instead of 15–17 ms, and the app tiles stay when you leave, ready for the next time.
+
+See the [0.99.14 release notes](docs/release-notes/v0.99.14.md).
+
 **0.99.13**
 
 - 🎄 **Smoother holiday themes**: switching the search scope in the full Christmas and Spring Festival themes no longer flashes grey and shakes far less, and the motion is tidier in every theme; 🔳 **the screenshot toolbar has its QR button only when the selection holds a code** (Screenshot and recording 1.1.98), turned and small ones included.
 - 🧠 **A fairer icon cache** (#798): it counts what icons really take, so the same memory keeps more of them; a finished capture no longer keeps the whole screen's picture (about 16 MB).
 
-See the [0.99.13 release notes](docs/release-notes/v0.99.13.md).
-
-**0.99.12**
-
-- 🎨 **Adjustable opacity for screenshot markup, optional collapsed second toolbar row, and Reselect / Edit in long screenshots** (#793, #794, #796; Screenshot and recording 1.1.97); ⌨️ **keyboard scrolling, paging and picture zoom in Space and launcher previews** (#795).
-- ⚡ **Faster startup and lighter taskbar search box**: parallel file read-ahead, bold text no longer opens every installed font, and the taskbar search box draws on the CPU without holding a Direct3D device; mid-pass early stop for dense name searches (#797) and faster capture wake-up after idle.
-- 💴 **Chinese financial uppercase RMB** (built-in calculator; Mouse gestures 2.12.5); 🎄 seasonal holiday touch for Christmas and Spring Festival (automatic by date, restores afterwards, can be turned off anytime).
-
-See the [0.99.12 release notes](docs/release-notes/v0.99.12.md).
-
-**0.99.11**
-
-- 📐 **Screenshot marks line up by themselves** (Screenshot and recording 1.1.96): a box drawn or moved near another holds to its edges and takes its size, `Alt` lets go; ✂️ **crop marks that can be seen** on the picture being edited: drag a corner or a side.
-- 🛠️ **A custom command with no working folder runs in its program's own folder**, as when the program itself is opened; 🖥️ **fixed the Space preview showing the wrong file in the boxes of 酷呆桌面 2**.
-
-See the [0.99.11 release notes](docs/release-notes/v0.99.11.md).
-
-**0.99.10**
-
-- 🎨 **Style, interface size and corners chosen in the settings reach the search box at once**, with no restart; 🖼️ **fixed a crash in long screenshots started a while after the last capture** (#791; Screenshot and recording 1.1.95); 📋 **what you copy over Remote Desktop is recorded** (#788, #694).
-- 🛡️ **A file held by antivirus or a backup is no longer taken for an empty one**, which lost settings, favorites and pins; also fixed: the settings window maximizing into the top-left corner, hibernated laptops waking at night (#760), and Local models' “CPU only” stuck in the graphics driver (#733).
-- 📁 **Your folders first in the results** (#784); 🧰 **similar screenshot toolbar buttons in one place** (#790, off by default) and wide pictures above the words read from them (#779); copies from private browser windows (#789, off by default); `Ctrl+Shift` for a terminal as administrator in the folder menu (#170).
-
-See the [0.99.10 release notes](docs/release-notes/v0.99.10.md). Earlier versions are on [Releases](https://github.com/LingCore/WinShun/releases).
+See the [0.99.13 release notes](docs/release-notes/v0.99.13.md). Earlier versions are on [Releases](https://github.com/LingCore/WinShun/releases).
 
 
 
@@ -577,7 +571,7 @@ Free and MIT-licensed. Your files and index are never uploaded; the index and hi
 - **for anonymous usage statistics**: at most once a day it tells lcstp.com that this PC uses WinShun, to count the users. It sends a one-way hash of the computer's ID (it cannot be reversed or matched with the author's other apps), the version and the Windows version (Settings › General › Send anonymous statistics; you can turn it off). The 拾穗计划 (Gleaning) page fetches each work's number of users from lcstp.com when it opens;
 - **to download an update** when you click “Download and install”, through third-party mirrors or GitHub, checked against its SHA-256;
 - **for site icons**: once, the first time a web search site or bookmark is shown;
-- **for the plugin library**: when you open its page in the settings, press Refresh or install a plugin, and to check installed plugins for updates once a day, after WinShun was upgraded and when you update WinShun, while Update plugins automatically is on (you can turn it off). After an upgrade, plugins you had on that no longer come with WinShun (Screenshot and recording, Translate and others) are fetched from it once;
+- **for the plugin library**: when you open its page in the settings, press Refresh or install a plugin, and to check installed plugins for updates while Check for updates automatically or Update plugins automatically is on (with both off, no check): every hour it asks whether the list changed (a few hundred bytes when it has not), and fetches the list when it has, once a day, after WinShun was upgraded and when you update WinShun. After an upgrade, plugins you had on that no longer come with WinShun (Screenshot and recording, Translate and others) are fetched from it once;
 - **for recognition models**: when you choose to download one (the larger text recognition models, formula recognition), from GitHub, ModelScope or Hugging Face (its mirror in China first), checked against its SHA-256; pictures are read on your PC and never uploaded;
 - **for search suggestions**: what you type after a site keyword goes to that site (nothing is sent without a site keyword; you can turn this off);
 - **for services you choose**: document text to the cloud service picked for Search by meaning, and sentences to the translation service entered in Translate.

@@ -1968,6 +1968,10 @@
         <source>加入收藏夹</source>
         <translation>Добавить в избранное</translation>
     </message>
+    <message>
+        <source>%1，在托盘里</source>
+        <translation>%1, в области уведомлений</translation>
+    </message>
 </context>
 <context>
     <name>BuiltinCard</name>
@@ -6120,11 +6124,11 @@
     </message>
     <message>
         <source>恢复显示在插件库里</source>
-        <translation>Снова показывать в магазине плагинов</translation>
+        <translation>Снова показывать в библиотеке плагинов</translation>
     </message>
     <message>
         <source>不感兴趣：不再显示在插件库里，以后可以找回</source>
-        <translation>Не интересует: скрыть из списка магазина; вы сможете вернуть его позже</translation>
+        <translation>Не интересует: больше не показывать в библиотеке плагинов, позже можно вернуть</translation>
     </message>
 </context>
 <context>
@@ -6163,7 +6167,7 @@
     </message>
     <message>
         <source>返回插件库</source>
-        <translation>Назад в магазин плагинов</translation>
+        <translation>Назад в библиотеку плагинов</translation>
     </message>
     <message>
         <source>自己做插件</source>
@@ -6171,7 +6175,7 @@
     </message>
     <message>
         <source>从能运行的模板开始，也可以把开发提示和模板一起交给 AI。创建后仍由你决定是否启用插件。做了好用的插件，可以投稿到插件库，给大家用。</source>
-        <translation>Начните с готового шаблона или передайте инструкции и шаблон нейросети (AI). Решение о включении плагина остается за вами. Готовый плагин можно опубликовать в магазине для всех пользователей.</translation>
+        <translation>Начните с работающего шаблона или передайте подсказки для разработки вместе с шаблоном AI. Включать ли плагин, решаете вы. Если плагин получился полезным, его можно отправить в библиотеку плагинов для всех.</translation>
     </message>
     <message>
         <source>投稿;发布;提交;开发;share;publish;submit;AI;模板;创建;贡献;Python;PowerShell</source>
@@ -6179,7 +6183,7 @@
     </message>
     <message>
         <source>从模板开始，做好可以投稿</source>
-        <translation>Начните с шаблона; готовый плагин можно отправить в магазин</translation>
+        <translation>Начните с шаблона; готовый плагин можно отправить в библиотеку</translation>
     </message>
     <message>
         <source>怎么投稿</source>
@@ -6207,11 +6211,11 @@
     </message>
     <message>
         <source>插件库</source>
-        <translation>Магазин плагинов</translation>
+        <translation>Библиотека плагинов</translation>
     </message>
     <message>
         <source>下载插件;安装插件;更新插件;商店;市场;store;gallery;download</source>
-        <translation>скачать плагины;установить плагины;обновить плагины;магазин;маркетплейс;галерея;download;install;update;store;marketplace;gallery</translation>
+        <translation>скачать плагины;установить плагины;обновить плагины;библиотека;магазин;маркетплейс;галерея;download;install;update;store;marketplace;gallery</translation>
     </message>
     <message>
         <source>刷新</source>
@@ -8795,19 +8799,19 @@
     </message>
     <message>
         <source>资源管理器右键“挂到晾衣绳（Win顺）”</source>
-        <translation>«Повесить на веревочку (WinShun)» в контекстном меню Проводника</translation>
+        <translation>«Повесить на верёвку (WinShun)» в контекстном меню Проводника</translation>
     </message>
     <message>
         <source>挂到晾衣绳;晾衣绳;晾衣架;图片;右键;右键菜单;上下文菜单;资源管理器;截图;clothesline;hang;picture;context menu</source>
-        <translation>Повесить на веревочку; лента;веревка;картинка;правый клик;контекстное меню;Проводник;скриншот</translation>
+        <translation>повесить на верёвку;верёвка;веревка;вешалка;картинка;правый клик;контекстное меню;Проводник;скриншот</translation>
     </message>
     <message>
         <source>右键图片文件，把它挂到屏幕顶部的截图晾衣绳上，之后随手复制或拖出去；排在“贴到屏幕”下面</source>
-        <translation>Правый клик по файлу изображения — повесить на веревочку вверху экрана, затем скопировать или вытащить рукой; расположено под «Закрепить на экране»</translation>
+        <translation>Правый клик по файлу изображения — повесить его на верёвку для скриншотов вверху экрана, чтобы потом скопировать или перетащить; пункт стоит под «Закрепить на экране»</translation>
     </message>
     <message>
         <source>右键图片文件，把它挂到屏幕顶部的截图晾衣绳上；需先在“插件”里启用“截图”插件才会显示</source>
-        <translation>Правый клик по файлу изображения — повесить на веревочку вверху экрана; включите плагин «Скриншот» в «Плагинах», чтобы оно появилось</translation>
+        <translation>Правый клик по файлу изображения — повесить его на верёвку для скриншотов вверху экрана; пункт появится, когда в «Плагинах» включён плагин «Скриншот»</translation>
     </message>
     <message>
         <source>winshun:// 链接</source>
@@ -15075,6 +15079,14 @@
         <source>%1 · 有新版本 %2</source>
         <translation>%1 · %2 доступна</translation>
     </message>
+    <message numerus="yes">
+        <source>%1 · %n 个插件有新版本</source>
+        <translation>
+            <numerusform>%1 · обновления: %n плагин</numerusform>
+            <numerusform>%1 · обновления: %n плагина</numerusform>
+            <numerusform>%1 · обновления: %n плагинов</numerusform>
+        </translation>
+    </message>
     <message>
         <source>保持唤醒（到 %1）</source>
         <translation>Поддерживать бодрствование (до %1)</translation>
@@ -15165,11 +15177,11 @@
     </message>
     <message>
         <source>挂到晾衣绳</source>
-        <translation>Повесить на сушилку</translation>
+        <translation>Повесить на верёвку</translation>
     </message>
     <message>
         <source>请把截图插件更新到最新版本，就能把图片挂到晾衣绳。</source>
-        <translation>Обновите плагин скриншота и записи до последней версии, чтобы повесить картинки на сушилку.</translation>
+        <translation>Обновите плагин скриншота и записи до последней версии, чтобы вешать картинки на верёвку.</translation>
     </message>
     <message>
         <source>、</source>
@@ -20633,7 +20645,7 @@
     </message>
     <message>
         <source>连不上插件库，这是 %1 存下的列表</source>
-        <translation>Плагиновую библиотеку недоступно; вот список, сохраненный на %1</translation>
+        <translation>Библиотека плагинов недоступна; это список, сохранённый %1</translation>
     </message>
     <message>
         <source>要装哪个插件：给一个插件包、插件文件夹，或插件库里的 id</source>

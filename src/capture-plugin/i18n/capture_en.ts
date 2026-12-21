@@ -771,6 +771,18 @@
         <source>识别表格：安装增强文字识别后继续，安装后可离线使用</source>
         <translation>Read table: install enhanced text recognition to go on; it then works offline</translation>
     </message>
+    <message>
+        <source>加入拼图</source>
+        <translation>Add to collage</translation>
+    </message>
+    <message>
+        <source>加入拼图：和别的截图、贴图排成一张，再复制或保存；不改剪贴板</source>
+        <translation>Add to collage: laid out with other screenshots and pins as one picture, then copied or saved; the clipboard is left alone</translation>
+    </message>
+    <message>
+        <source>加入拼图：和别的截图、贴图排成一张，不改剪贴板</source>
+        <translation>Add to collage: one picture with other screenshots and pins, the clipboard left alone</translation>
+    </message>
 </context>
 <context>
     <name>Annotation</name>
@@ -1793,8 +1805,8 @@
         <translation>Mouse buttons after a selection</translation>
     </message>
     <message>
-        <source>选好区域后使用以下动作。标注时右键撤回当前笔画，其他鼠标动作暂停；Esc 可取消选区、重新框选。</source>
-        <translation>These actions apply after selection. While annotating, right-click cancels the current stroke and other mouse actions are paused. Esc clears the selection so you can select again.</translation>
+        <source>选好区域后，或鼠标框住窗口时，使用以下动作；还没选区时右键退出截图。标注时右键撤回当前笔画，其他鼠标动作暂停；Esc 可取消选区、重新框选。</source>
+        <translation>These actions apply to a selection, or to the window the pointer frames before one; with nothing selected yet, right-click leaves the capture. While annotating, right-click cancels the current stroke and other mouse actions are paused. Esc clears the selection so you can select again.</translation>
     </message>
     <message>
         <source>识别出的文字可直接复制、送到 Win顺 搜索，或用网页搜索列表中的第一个网站查询。</source>
@@ -2145,6 +2157,10 @@
         <source>贴到屏幕</source>
         <translation>Pin to screen</translation>
     </message>
+    <message>
+        <source>加入拼图</source>
+        <translation>Add to collage</translation>
+    </message>
 </context>
 <context>
     <name>CaptureOverlay</name>
@@ -2356,6 +2372,10 @@
         <source>识别表格</source>
         <translation>Read table</translation>
     </message>
+    <message>
+        <source>加入拼图</source>
+        <translation>Add to collage</translation>
+    </message>
 </context>
 <context>
     <name>CaptureToolbarEditor</name>
@@ -2388,6 +2408,161 @@
     <message>
         <source>、</source>
         <translation>, </translation>
+    </message>
+</context>
+<context>
+    <name>CollagePanel</name>
+    <message>
+        <source>拼图</source>
+        <translation>Collage</translation>
+    </message>
+    <message>
+        <source>%1 张，拖动调整顺序</source>
+        <translation>%1 pictures; drag to reorder</translation>
+    </message>
+    <message>
+        <source>图片</source>
+        <translation>Pictures</translation>
+    </message>
+    <message>
+        <source>第 %1 张，%2 像素</source>
+        <translation>Picture %1, %2 pixels</translation>
+    </message>
+    <message>
+        <source>第 %1 张</source>
+        <translation>Picture %1</translation>
+    </message>
+    <message>
+        <source>去掉第 %1 张</source>
+        <translation>Remove picture %1</translation>
+    </message>
+    <message>
+        <source>粘贴图片</source>
+        <translation>Paste picture</translation>
+    </message>
+    <message>
+        <source>把剪贴板里的图片加进来（Ctrl+V）</source>
+        <translation>Add the picture on the clipboard (Ctrl+V)</translation>
+    </message>
+    <message>
+        <source>截图时按 %1 或点工具条上的“加入拼图”，把截图加进来</source>
+        <translation>While capturing, press %1 or click “Add to collage” on the toolbar to add the screenshot here</translation>
+    </message>
+    <message>
+        <source>截图时点工具条上的“加入拼图”，把截图加进来</source>
+        <translation>While capturing, click “Add to collage” on the toolbar to add the screenshot here</translation>
+    </message>
+    <message>
+        <source>贴图、晾衣绳的右键菜单里也有；还可以把图片拖到这里，或按 Ctrl+V 粘贴</source>
+        <translation>Pins and the clothesline have it in their right-click menus too; you can also drag pictures here or paste one with Ctrl+V</translation>
+    </message>
+    <message>
+        <source>排列</source>
+        <translation>Layout</translation>
+    </message>
+    <message>
+        <source>竖着排</source>
+        <translation>Vertical</translation>
+    </message>
+    <message>
+        <source>横着排</source>
+        <translation>Horizontal</translation>
+    </message>
+    <message>
+        <source>对齐</source>
+        <translation>Align</translation>
+    </message>
+    <message>
+        <source>靠左</source>
+        <translation>Left</translation>
+    </message>
+    <message>
+        <source>居中</source>
+        <translation>Center</translation>
+    </message>
+    <message>
+        <source>靠右</source>
+        <translation>Right</translation>
+    </message>
+    <message>
+        <source>靠上</source>
+        <translation>Top</translation>
+    </message>
+    <message>
+        <source>靠下</source>
+        <translation>Bottom</translation>
+    </message>
+    <message>
+        <source>图片之间</source>
+        <translation>Between pictures</translation>
+    </message>
+    <message>
+        <source>像素</source>
+        <translation>px</translation>
+    </message>
+    <message>
+        <source>图片之间的距离</source>
+        <translation>Space between pictures</translation>
+    </message>
+    <message>
+        <source>四周留白</source>
+        <translation>Margin</translation>
+    </message>
+    <message>
+        <source>背景：%1</source>
+        <translation>Background: %1</translation>
+    </message>
+    <message>
+        <source>背景</source>
+        <translation>Background</translation>
+    </message>
+    <message>
+        <source>白色</source>
+        <translation>White</translation>
+    </message>
+    <message>
+        <source>浅灰</source>
+        <translation>Light grey</translation>
+    </message>
+    <message>
+        <source>黑色</source>
+        <translation>Black</translation>
+    </message>
+    <message>
+        <source>透明</source>
+        <translation>Transparent</translation>
+    </message>
+    <message>
+        <source>太长了，拼不出来：去掉几张或换个方向</source>
+        <translation>Too long to make: remove a few or change the direction</translation>
+    </message>
+    <message>
+        <source>拼成 %1 像素</source>
+        <translation>Comes out at %1 pixels</translation>
+    </message>
+    <message>
+        <source>编辑</source>
+        <translation>Edit</translation>
+    </message>
+    <message>
+        <source>在编辑窗口里打开拼好的图，加标注、裁剪</source>
+        <translation>Open the collage in the editing window to mark it up or crop it</translation>
+    </message>
+    <message>
+        <source>贴图</source>
+        <translation>Pin</translation>
+    </message>
+    <message>
+        <source>另存为…</source>
+        <translation>Save as…</translation>
+    </message>
+    <message>
+        <source>保存</source>
+        <translation>Save</translation>
+    </message>
+    <message>
+        <source>复制</source>
+        <translation>Copy</translation>
     </message>
 </context>
 <context>
@@ -2653,6 +2828,10 @@
         <translation>Save</translation>
     </message>
     <message>
+        <source>另存为…</source>
+        <translation>Save as…</translation>
+    </message>
+    <message>
         <source>复制</source>
         <translation>Copy</translation>
     </message>
@@ -2671,6 +2850,18 @@
     <message>
         <source>回到截图界面，选区还在：拖边框改好后重新开始，已截取的部分不保留</source>
         <translation>Go back with this area still selected: drag its edges and start again. The capture so far is discarded</translation>
+    </message>
+    <message>
+        <source>滚过头了？停在想要的位置，点“截到这里”去掉多出来的那段</source>
+        <translation>Scrolled too far? Stop where you want it and click “Cut here” to drop the extra part</translation>
+    </message>
+    <message>
+        <source>预览里变暗的那段会去掉，长图以选区里这一屏为界；要找回就再滚过去</source>
+        <translation>The darkened part of the preview is dropped, so the image stops at what the area shows now. To get it back, scroll over it again</translation>
+    </message>
+    <message>
+        <source>截到这里</source>
+        <translation>Cut here</translation>
     </message>
 </context>
 <context>
@@ -3704,6 +3895,10 @@ The unfinished recording is kept at: %1</translation>
         <source>录屏</source>
         <translation>Record</translation>
     </message>
+    <message>
+        <source>加入拼图</source>
+        <translation>Add to collage</translation>
+    </message>
 </context>
 <context>
     <name>ws::capture::CaptureOcr</name>
@@ -3904,6 +4099,10 @@ click here to cancel</translation>
     <message>
         <source>无法保存到 %1（磁盘空间不足）</source>
         <translation>Could not save to %1 (not enough disk space)</translation>
+    </message>
+    <message>
+        <source>无法保存为 JPEG：JPEG 图片最长 65535 像素，这张有 %1 像素。请存成 PNG 或 PDF</source>
+        <translation>Could not save as JPEG: a JPEG image can be at most 65535 pixels long, and this one is %1. Save it as PNG or PDF</translation>
     </message>
     <message>
         <source>无法保存到 %1</source>
@@ -4163,6 +4362,18 @@ click here to cancel</translation>
         <translation>Border and shadow</translation>
     </message>
     <message>
+        <source>透明度</source>
+        <translation>Opacity</translation>
+    </message>
+    <message>
+        <source>透明度 %1%</source>
+        <translation>Opacity %1%</translation>
+    </message>
+    <message>
+        <source>按住 Ctrl 滚动滚轮可微调</source>
+        <translation>Hold Ctrl and scroll to fine-tune</translation>
+    </message>
+    <message>
         <source>关闭</source>
         <translation>Close</translation>
     </message>
@@ -4205,6 +4416,10 @@ click here to cancel</translation>
     <message>
         <source>识别文字（安装增强识别…）</source>
         <translation>Recognize text (install enhanced recognition…)</translation>
+    </message>
+    <message>
+        <source>加入拼图</source>
+        <translation>Add to collage</translation>
     </message>
 </context>
 <context>
@@ -4905,6 +5120,64 @@ Original video kept at: %2</translation>
         <comment>tray submenu</comment>
         <translation>Pins</translation>
     </message>
+    <message>
+        <source>没能打开编辑窗口</source>
+        <translation>Could not open the editing window</translation>
+    </message>
+    <message>
+        <source>拼图</source>
+        <translation>Collage</translation>
+    </message>
+    <message>
+        <source>没能打开拼图窗口。</source>
+        <translation>Could not open the collage window.</translation>
+    </message>
+    <message numerus="yes">
+        <source>有 %n 个文件不是能读出来的图片，没有加进来</source>
+        <translation>
+            <numerusform>%n file is not a picture that can be read and was not added</numerusform>
+            <numerusform>%n files are not pictures that can be read and were not added</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>剪贴板里是文字，不是图片</source>
+        <translation>The clipboard holds text, not a picture</translation>
+    </message>
+    <message>
+        <source>剪贴板正被别的程序占用，请稍后再试</source>
+        <translation>Another program is using the clipboard; try again in a moment</translation>
+    </message>
+    <message>
+        <source>剪贴板里的图片读不出来，请重新复制</source>
+        <translation>The picture on the clipboard cannot be read; copy it again</translation>
+    </message>
+    <message>
+        <source>剪贴板里没有图片</source>
+        <translation>There is no picture on the clipboard</translation>
+    </message>
+</context>
+<context>
+    <name>ws::captureplugin::CaptureCollage</name>
+    <message>
+        <source>%1 × %2</source>
+        <translation>%1 × %2</translation>
+    </message>
+    <message>
+        <source>只能拖入电脑上的图片文件</source>
+        <translation>Only picture files on this computer can be dropped here</translation>
+    </message>
+    <message>
+        <source>太长了，拼不出来：去掉几张或换个方向</source>
+        <translation>Too long to make: remove a few or change the direction</translation>
+    </message>
+    <message>
+        <source>内存不够，拼不出这么大的图，去掉几张再试</source>
+        <translation>Not enough memory for a picture this large; remove a few and try again</translation>
+    </message>
+    <message>
+        <source>已复制</source>
+        <translation>Copied</translation>
+    </message>
 </context>
 <context>
     <name>ws::captureplugin::CaptureSettings</name>
@@ -5014,6 +5287,10 @@ Original video kept at: %2</translation>
     <message>
         <source>全部取下（固定的留下）</source>
         <translation>Take all down (kept ones stay)</translation>
+    </message>
+    <message>
+        <source>加入拼图</source>
+        <translation>Add to collage</translation>
     </message>
 </context>
 <context>
