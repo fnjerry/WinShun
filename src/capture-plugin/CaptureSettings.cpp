@@ -112,6 +112,11 @@ std::vector<std::pair<QString, const char*>> ownHotkeys(const CaptureOptions& o)
     };
 }
 
+bool isWinShiftS(const QString& hotkey)
+{
+    return !hotkey.isEmpty() && hotkeys::normalized(hotkey) == hotkeys::normalized(u"Win+Shift+S"_s);
+}
+
 // Why the hotkey at `own[index]` cannot be registered too: one of those before it
 // (registered first, they keep it) is the same key.
 QString clashBefore(const std::vector<std::pair<QString, const char*>>& own, std::size_t index)
@@ -178,6 +183,7 @@ CaptureOptions CaptureOptions::load(const QString& file, std::chrono::millisecon
     o.copyOnSelect = readOrDefault(s, u"Capture/CopyOnSelect"_s, d.copyOnSelect);
     o.keepTool = readOrDefault(s, u"Capture/KeepTool"_s, d.keepTool);
     o.gridLines = readOrDefault(s, u"Capture/GridLines"_s, d.gridLines);
+    o.lineWeight = capture::lineWeightName(capture::lineWeightFromName(readOrDefault(s, u"Capture/LineWeight"_s, d.lineWeight)));
     o.windowAction = normalizedWholeAction(readOrDefault(s, u"Capture/WindowAction"_s, d.windowAction));
     o.screenAction = normalizedWholeAction(readOrDefault(s, u"Capture/ScreenAction"_s, d.screenAction));
     o.lastTools = listOrText(s, u"Capture/LastTool"_s, {}).split(u',', Qt::SkipEmptyParts); // one name before #790
@@ -265,6 +271,7 @@ CaptureOptions CaptureOptions::load(const QString& file, std::chrono::millisecon
     o.activePinGroup = groups.activeStateToken();
     o.saveFolder = readOrDefault(s, u"Capture/SaveFolder"_s, d.saveFolder).trimmed();
     o.saveNameFormat = readOrDefault(s, u"Capture/SaveNameFormat"_s, d.saveNameFormat).trimmed().left(160);
+    o.saveFormat = normalizedSaveFormat(readOrDefault(s, u"Capture/SaveFormat"_s, d.saveFormat));
     o.recordingFolder = readOrDefault(s, u"Capture/RecordingFolder"_s, d.recordingFolder).trimmed();
     o.recordingSystemAudio = readOrDefault(s, u"Capture/RecordingSystemAudio"_s, d.recordingSystemAudio);
     o.recordingMicrophone = readOrDefault(s, u"Capture/RecordingMicrophone"_s, d.recordingMicrophone);
@@ -336,6 +343,7 @@ void CaptureOptions::writeTo(QSettings& s) const
     s.setValue(u"Capture/CopyOnSelect"_s, copyOnSelect);
     s.setValue(u"Capture/KeepTool"_s, keepTool);
     s.setValue(u"Capture/GridLines"_s, gridLines);
+    s.setValue(u"Capture/LineWeight"_s, lineWeight);
     s.setValue(u"Capture/WindowAction"_s, windowAction);
     s.setValue(u"Capture/ScreenAction"_s, screenAction);
     s.setValue(u"Capture/LastTool"_s, lastTools.join(u','));
@@ -405,6 +413,7 @@ void CaptureOptions::writeTo(QSettings& s) const
     s.setValue(u"Capture/ActivePinGroup"_s, activePinGroup);
     s.setValue(u"Capture/SaveFolder"_s, saveFolder);
     s.setValue(u"Capture/SaveNameFormat"_s, saveNameFormat);
+    s.setValue(u"Capture/SaveFormat"_s, saveFormat);
     s.setValue(u"Capture/RecordingFolder"_s, recordingFolder);
     s.setValue(u"Capture/RecordingSystemAudio"_s, recordingSystemAudio);
     s.setValue(u"Capture/RecordingMicrophone"_s, recordingMicrophone);
@@ -535,6 +544,18 @@ void CaptureSettings::setCaptureLineCount(int count)
         change(m_options.lineCount, count);
 }
 
+QString CaptureOptions::normalizedSaveFormat(const QString& text)
+{
+    const QString format = text.trimmed().toLower();
+    return format == u"jpg" || format == u"webp" ? format : u"png"_s;
+}
+
+capture::SavePrefs CaptureOptions::savePrefs() const
+{
+    return {saveFolder, saveNameFormat,
+        saveFormat == u"jpg" ? capture::SaveFormat::Jpeg : saveFormat == u"webp" ? capture::SaveFormat::Webp : capture::SaveFormat::Png};
+}
+
 QString CaptureOptions::normalizedWholeAction(const QString& text)
 {
     const QString action = text.trimmed().toLower();
@@ -560,6 +581,31 @@ void CaptureSettings::setProblems(const Problems& p)
         return;
     m_problems = p;
     emit problemsChanged();
+}
+
+void CaptureSettings::setWinShiftS(const QString& state)
+{
+    if (m_winShiftS == state)
+        return;
+    m_winShiftS = state;
+    emit winShiftSChanged();
+}
+
+bool CaptureSettings::winShiftSUsed() const
+{
+    return std::ranges::any_of(ownHotkeys(m_options), [](const auto& own) { return isWinShiftS(own.first); });
+}
+
+void CaptureSettings::giveBackWinShiftS()
+{
+    for (QString* key : {&m_options.hotkey, &m_options.pinsHotkey, &m_options.pinsRestoreHotkey, &m_options.lastPinHotkey,
+             &m_options.presentHotkey, &m_options.ocrHotkey, &m_options.ocrTableHotkey, &m_options.translateHotkey,
+             &m_options.pinCaptureHotkey, &m_options.pinGroupHotkey, &m_options.copyCaptureHotkey}) {
+        if (isWinShiftS(*key))
+            key->clear();
+    }
+    commit();
+    emit winShiftSAsked(u"give_back"_s);
 }
 
 void CaptureSettings::setRecordingHotkey(bool on)
@@ -785,9 +831,10 @@ QString CaptureSettings::suggestedPinGroupName() const
 
 QString CaptureSettings::captureRecordingDefaultFolder() const { return capture::defaultRecordingFolder(); }
 
-QString CaptureSettings::previewSaveName(const QString& format) const
+QString CaptureSettings::previewSaveName(const QString& format, const QString& saveFormat) const
 {
-    return capture::formatScreenshotStem(format, {QDateTime::currentDateTime(), QSize(1920, 1080), u"Chrome"_s}) + u".png"_s;
+    return capture::formatScreenshotStem(format, {QDateTime::currentDateTime(), QSize(1920, 1080), u"Chrome"_s})
+        + u'.' + CaptureOptions::normalizedSaveFormat(saveFormat);
 }
 
 QString CaptureSettings::pickFolder(const QString& title, const QString& start)

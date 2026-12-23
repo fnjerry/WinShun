@@ -14,6 +14,7 @@
 #include "CfHtml.h"
 
 #include <QGuiApplication>
+#include <QDir>
 #include <QFile>
 #include <QImage>
 #include <QJsonArray>
@@ -31,6 +32,7 @@
 #include <thread>
 
 #include <windows.h>
+#include <shlobj.h>
 
 using namespace ws;
 using namespace Qt::StringLiterals;
@@ -138,6 +140,24 @@ public:
                 ::SetClipboardData(formatNamed(name), globalOf(data.constData(), static_cast<std::size_t>(data.size())));
             if (!dib.isEmpty())
                 ::SetClipboardData(CF_DIB, globalOf(dib.constData(), static_cast<std::size_t>(dib.size())));
+        });
+    }
+
+    // Files, as a program with nothing of the shell's offers them; `format`
+    // beside them, as a file manager's.
+    void offerFiles(const QStringList& paths, const QString& format = {})
+    {
+        run([&] {
+            DROPFILES header {.pFiles = sizeof(DROPFILES), .fWide = TRUE};
+            QByteArray drop(reinterpret_cast<const char*>(&header), sizeof header);
+            for (const QString& path : paths) {
+                const std::wstring native = QDir::toNativeSeparators(path).toStdWString();
+                drop.append(reinterpret_cast<const char*>(native.c_str()), static_cast<qsizetype>((native.size() + 1) * sizeof(wchar_t)));
+            }
+            drop.append(2, '\0');
+            ::SetClipboardData(CF_HDROP, globalOf(drop.constData(), static_cast<std::size_t>(drop.size())));
+            if (!format.isEmpty())
+                ::SetClipboardData(formatNamed(format), globalOf("\0\0\0\0", 4));
         });
     }
 
@@ -397,8 +417,11 @@ private slots:
     // Chrome and Edge mark what is copied in a private window as not for the
     // history, and a password from their password manager with the same marks.
     // With the setting on the first is recorded and the second is not: a page's
-    // copy names its page, an address is an address, a password is bare words.
-    // Another program's marks are obeyed all the same (GitHub #789).
+    // copy names its page, an address is an address, a password is bare words
+    // (GitHub #789). A program built on Chromium (uTools) gets the marks on
+    // every copy from its pages, which it keeps in memory only: those name
+    // their page and are recorded, setting or not (官网 ebdf7a67); its bare
+    // words, a password's look, are still not.
     void aPrivateWindowsCopyIsRecordedWhenAsked_data()
     {
         QTest::addColumn<QString>("program");
@@ -414,7 +437,13 @@ private slots:
         QTest::newRow("marked twice") << u"chrome.exe"_s << true << u"words"_s
                                       << (page + QStringList {u"ExcludeClipboardContentFromMonitorProcessing"_s})
                                       << u"monitoring-excluded"_s;
-        QTest::newRow("another program") << u"vault.exe"_s << true << u"words"_s << page << u"history-excluded"_s;
+        QTest::newRow("a program's page") << u"uTools.exe"_s << false << u"words"_s
+                                          << QStringList {u"Chromium internal source URL"_s} << u"captured"_s;
+        QTest::newRow("a program's page, marked twice") << u"uTools.exe"_s << false << u"words"_s
+                                                        << (page + QStringList {u"ExcludeClipboardContentFromMonitorProcessing"_s})
+                                                        << u"monitoring-excluded"_s;
+        QTest::newRow("a program's bare words") << u"vault.exe"_s << true << u"httpS3cret!"_s << QStringList {}
+                                                << u"history-excluded"_s;
     }
     void aPrivateWindowsCopyIsRecordedWhenAsked()
     {
@@ -608,6 +637,57 @@ private slots:
         browser.offerOnly({{u"HTML Format"_s, cfhtml::make("<div>one<br>two</div><style>p{}</style>")}});
         QTRY_COMPARE_WITH_TIMEOUT(heard.texts().size(), 2, 5000);
         QCOMPARE(heard.texts().last(), u"one\ntwo"_s);
+    }
+
+    // WeChat copies an article's picture as a file in its own temporary
+    // folder, gone after a restart (官网 b5f94529): the picture is kept. A
+    // file someone put somewhere stays a file, in a folder named "temp" at a
+    // drive's top, or copied in a file manager, too.
+    void aPictureInATemporaryFolderIsKeptAsAPicture()
+    {
+        const QTemporaryDir dir(QDir::currentPath() + u"/clip-XXXXXX"_s); // not in %TEMP%
+        QVERIFY(dir.isValid());
+        const QString cache = dir.filePath(u"FileStorage/Temp/2025-12"_s);
+        const QString own = dir.filePath(u"Pictures"_s);
+        QVERIFY(QDir().mkpath(cache) && QDir().mkpath(own));
+        QImage image(5, 3, QImage::Format_RGB32);
+        image.fill(Qt::red);
+        QVERIFY(image.save(cache + u"/a.jpg"_s) && image.save(cache + u"/b.png"_s) && image.save(own + u"/a.png"_s));
+        QFile words(cache + u"/a.png"_s); // no picture, whatever its name says
+        QVERIFY(words.open(QIODevice::WriteOnly) && words.write("words") == 5);
+        words.close();
+
+        Owner chat;
+        Heard heard;
+        ClipboardWatcher watcher({true}, heard.callbacks());
+        QTRY_VERIFY(watcher.listening());
+        int copies = 0;
+        const auto kindOf = [&](const QStringList& paths, const QString& format = {}) {
+            chat.offerFiles(paths, format);
+            ++copies;
+            if (!QTest::qWaitFor([&] { return heard.texts().size() == copies; }, 5000))
+                return -1;
+            const std::lock_guard lock(heard.mutex);
+            return static_cast<int>(heard.last.kind);
+        };
+        constexpr int files = static_cast<int>(ClipKind::Files);
+        constexpr int picture = static_cast<int>(ClipKind::Image);
+        QCOMPARE(kindOf({cache + u"/a.jpg"_s}), picture);
+        {
+            const std::lock_guard lock(heard.mutex);
+            QCOMPARE(QSize(heard.last.width, heard.last.height), QSize(5, 3));
+            QVERIFY(heard.last.text.isEmpty() && !heard.last.imageData.isEmpty() && !heard.last.hash.isEmpty());
+            QCOMPARE(heard.last.imageFormat, ClipImageFormat::Jpeg); // the file's own bytes
+        }
+        const QTemporaryDir temp;
+        QVERIFY(image.save(temp.filePath(u"c.png"_s)));
+        QCOMPARE(kindOf({temp.filePath(u"c.png"_s)}), picture);
+        QCOMPARE(kindOf({own + u"/a.png"_s}), files);
+        QCOMPARE(kindOf({cache + u"/a.jpg"_s, cache + u"/b.png"_s}), files);
+        QCOMPARE(kindOf({cache + u"/a.jpg"_s}, u"Shell IDList Array"_s), files);
+        QCOMPARE(kindOf({cache + u"/a.png"_s}), files);
+        QCOMPARE(kindOf({cache + u"/gone.png"_s}), files);
+        QCOMPARE(kindOf({u"C:/temp/gone.png"_s}), files);
     }
 
     // This computer's own write, put back by a program that borrowed the

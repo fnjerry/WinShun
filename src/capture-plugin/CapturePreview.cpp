@@ -361,10 +361,34 @@ int runSettings(const QStringList& args)
         say(u"%1 -> %2: %3"_s.arg(QString::fromLatin1(name)).arg(index).arg(chosen ? u"ok"_s : u"WRONG"_s));
         return chosen;
     };
-    bool choices = choose("captureDelayTabs", 0, "captureDelay", 3, [](const CaptureOptions& o) { return QVariant(o.delay); })
+    bool choices = checkWinShiftS(window, editor, [&] { settle(window); }, [&](const QString& name) { return saveGrab(window, out.filePath(name)); });
+    {
+        // 选区边框粗细 (GitHub #823), still at the narrowest: scrolled to and pictured.
+        QObject* options = window->findChild<QObject*>(u"captureOptions"_s);
+        QObject* page = window->findChild<QObject*>(u"captureSettingsFlick"_s);
+        const int group = options ? options->property("currentGroup").toInt() : 0;
+        if (options && page) {
+            options->setProperty("currentGroup", 2);
+            settle(window);
+            if (QQuickItem* tabs = visualItem(window->contentItem(), u"captureLineWeightTabs"_s)) {
+                page->setProperty("contentY", page->property("contentY").toReal() + tabs->mapToScene(QPointF()).y() - 320);
+                settle(window);
+                saveGrab(window, out.filePath(u"line-weight.png"_s));
+            }
+            page->setProperty("contentY", 0);
+            options->setProperty("currentGroup", group);
+        }
+        window->resize(560, 640);
+        settle(window);
+    }
+    choices = choices && choose("captureLineWeightTabs", 2, "captureLineWeight", u"thick"_s, [](const CaptureOptions& o) { return QVariant(o.lineWeight); })
+        && choose("captureLineWeightTabs", 0, "captureLineWeight", u"thin"_s, [](const CaptureOptions& o) { return QVariant(o.lineWeight); })
+        && choose("captureDelayTabs", 0, "captureDelay", 3, [](const CaptureOptions& o) { return QVariant(o.delay); })
         && choose("captureDelayTabs", 1, "captureDelay", 5, [](const CaptureOptions& o) { return QVariant(o.delay); })
         && choose("captureHistoryTabs", 2, "captureHistoryCount", 30, [](const CaptureOptions& o) { return QVariant(o.historyCount); })
         && choose("captureHistoryTabs", 1, "captureHistoryCount", 10, [](const CaptureOptions& o) { return QVariant(o.historyCount); })
+        && choose("captureSaveFormatTabs", 1, "captureSaveFormat", u"jpg"_s, [](const CaptureOptions& o) { return QVariant(o.saveFormat); })
+        && choose("captureSaveFormatTabs", 0, "captureSaveFormat", u"png"_s, [](const CaptureOptions& o) { return QVariant(o.saveFormat); })
         && choose("capturePinClickTabs", 2, "capturePinDoubleClick", u"collapse"_s, [](const CaptureOptions& o) { return QVariant(o.pinDoubleClick); })
         && choose("capturePinClickTabs", 0, "capturePinDoubleClick", u"reset"_s, [](const CaptureOptions& o) { return QVariant(o.pinDoubleClick); });
     // 录屏保存文件夹: the default one named until a folder is chosen; a chosen
@@ -705,9 +729,11 @@ int runSettings(const QStringList& args)
                 row->property("description").toString()).arg(ok));
         }
     }
-    // --groups: every tab, each in a window tall enough for all of it, as
+    // --groups [--save-format webp]: every tab, each in a window tall enough for all of it, as
     // capture-settings-<n>.png, in a window as wide as it opens (720) or
     // --width (560 is its narrowest).
+    if (args.contains(u"--save-format"_s)) // the row's words with another one chosen
+        editor.setCaptureSaveFormat(valueAfter(args, u"--save-format"));
     if (args.contains(u"--groups"_s)) {
         const int asked = valueAfter(args, u"--width", u"720"_s).toInt();
         QObject* options = window->findChild<QObject*>(u"captureOptions"_s);
@@ -730,7 +756,7 @@ int runSettings(const QStringList& args)
     return finish(window, ok && saved);
 }
 
-// --preview-formula <folder> [--components <dir>] [--ocr-dir <dir>] [--english] [--dark] [--scale 1.5]:
+// --preview-formula <folder> [--components <dir>] [--ocr-dir <dir>] [--english|--russian] [--dark] [--scale 1.5]:
 // 公式识别's window (FormulaPanel.qml) in its states, formula-<state>.png. Win顺's
 // formula_model tool is played here: the model missing, being downloaded, its
 // download failed. With --components holding the model (formula-mfr-1.5) and
@@ -741,7 +767,8 @@ int runFormula(const QStringList& args)
 {
     const QDir out(valueAfter(args, kFormulaFlag));
     QTranslator translator;
-    if (args.contains(u"--english"_s) && translator.load(u":/i18n/capture_en.qm"_s))
+    if ((args.contains(u"--english"_s) && translator.load(u":/i18n/capture_en.qm"_s))
+        || (args.contains(u"--russian"_s) && translator.load(u":/i18n/capture_ru.qm"_s)))
         QCoreApplication::installTranslator(&translator);
     // No model at first (an empty folder): the states before it is there.
     ocr::setComponentsRoot(out.filePath(u"components"_s));
@@ -867,15 +894,27 @@ int runFormula(const QStringList& args)
         // white, wider than high, 11 pt drawn 3 times over.
         const bool drawn = copiedLook.width() > copiedLook.height() && copiedLook.height() >= 3 * 15
             && copiedLook.pixelColor(0, 0) == Qt::white;
+        // What is copied can be read before it is (GitHub #810): LaTeX in the
+        // field, another format in its own box under the formats.
+        const auto* shown = item("formulaCopied");
+        const bool told = shown && shown->isVisible() == (name != u"latex") && (name == u"latex" || shown->property("text").toString() == copied);
         const bool right = !copied.isEmpty() && (start.isEmpty() ? copied == read : copied.startsWith(start)) && copiedAs == name
-            && drawn;
+            && drawn && told;
         say(u"copy %1: %2, drawn %3x%4 -> %5"_s.arg(name, copied.left(80).replace(u'\n', u' ')).arg(copiedLook.width())
-                .arg(copiedLook.height()).arg(right ? u"ok"_s : u"FAIL"_s));
-        all = right && all;
+                .arg(copiedLook.height()).arg(right ? u"ok"_s : told ? u"FAIL"_s : u"FAIL (not what the window shows)"_s));
+        all = right && shot(name) && all;
         if (name == u"latex")
             all = copiedLook.save(out.filePath(u"formula-look.png"_s)) && all;
     }
-    all = shot(u"word"_s) && all; // 已复制 in the header, Word 公式 chosen
+    // Edited: what would be copied follows each change.
+    if (source)
+        source->setProperty("text", u"\\begin{cases}\\alpha+\\beta & x>0\\\\\\sum_{i=1}^{n} i^{2} & x\\le 0\\end{cases}"_s);
+    formula.setFormat(u"typst"_s);
+    settle(window);
+    const auto* edited = item("formulaCopied");
+    check(u"what is copied follows an edit"_s, source && edited && edited->property("text").toString().contains(u"cases(")
+        && edited->property("text").toString() == capture::CaptureFormula::converted(source->property("text").toString(), u"typst"_s));
+    all = shot(u"edited"_s) && all;
 
     // Edited into one that cannot be drawn: said so, nothing to export.
     if (source)
@@ -933,6 +972,7 @@ bool previewOcrPictures(QQuickWindow* window, capture::CaptureOcr& reader, const
         {u"small"_s, {420, 110}, 16, u"取件码 4-2-3087，请在今天 21:00 前到东门快递柜领取。"_s, false},
         {u"tall"_s, {420, 620}, 18, notice + u"\n\n"_s + notice, false},
         {u"screen"_s, {1900, 1000}, 22, notice + u"\n\n"_s + notice, false},
+        {u"japanese"_s, {420, 110}, 18, u"「恋するフォーチュンクッキー」\n「ありがとうの歌」"_s, false}, // another language: said so
     };
     auto* words = window->findChild<QObject*>(u"ocrWords"_s);
     auto* view = window->findChild<QQuickItem*>(u"ocrPictureView"_s);
@@ -951,7 +991,8 @@ bool previewOcrPictures(QQuickWindow* window, capture::CaptureOcr& reader, const
         const QPointF corner = window->property("pictureCorner").toPointF();
         const double scale = view->property("scale").toDouble();
         const bool over = window->property("stacked").toBool();
-        const bool right = !reader.busy() && !reader.text().isEmpty() && over == shape.over && (corner.x() >= 0) == (over && scale > 0.9999);
+        const bool right = !reader.busy() && !reader.text().isEmpty() && over == shape.over && (corner.x() >= 0) == (over && scale > 0.9999)
+            && reader.unsure() == (shape.name == u"japanese");
         say(u"%1 %2x%3: %4, shown at %5 %, window %6x%7, corner %8,%9, %10 characters -> %11"_s.arg(shape.name).arg(shape.size.width())
                 .arg(shape.size.height()).arg(over ? u"over the words"_s : u"beside the words"_s).arg(scale * 100, 0, 'f', 0)
                 .arg(window->width()).arg(window->height()).arg(corner.x()).arg(corner.y()).arg(reader.text().size())
@@ -1003,12 +1044,14 @@ int runOcr(const QStringList& args)
         const std::tuple<QString, QString, QString> states[] {
             {u"reading"_s, QString(), QString()},
             {u"copied"_s, u"识别屏幕文字（#198）：按下快捷键直接框选，松开鼠标就识别并复制。\n第二行：Win顺 WinShun 0.20.0\n第三行，比较长的一行文字，用来看看三行之后是否会被省略号截断。\n第四行不该显示"_s, QString()},
+            {u"unsure"_s, u"「态寸百7才一于工>夕少丰一」"_s, QString()},
             {u"copiedTable"_s, u"项目\t数量\t金额\n苹果\t3\t15.00\n香蕉\t5\t12.50"_s, u"已复制为表格（3 行 × 3 列）"_s},
             {u"copiedFallback"_s, u"第一行普通文字\n第二行普通文字"_s, u"未检测到表格，已复制纯文字"_s},
             {u"none"_s, QString(), QString()},
         };
         for (const auto& [state, words, detail] : states) {
-            QMetaObject::invokeMethod(window, "present", Q_ARG(QVariant, state), Q_ARG(QVariant, words), Q_ARG(QVariant, detail));
+            window->setProperty("unsure", state == u"unsure");
+            QMetaObject::invokeMethod(window, "present", Q_ARG(QVariant, state == u"unsure" ? u"copied"_s : state), Q_ARG(QVariant, words), Q_ARG(QVariant, detail));
             settle(window);
             if (state == u"copied"_s) {
                 const auto* headline = window->findChild<QQuickItem*>(u"ocrBubbleHeadline"_s);
@@ -2399,8 +2442,9 @@ int runKeyHints(const QStringList& args)
 
     // Rule 2: the left button down on the picture takes even a shown-by-hand panel away, quickly.
     // The selection it begins ends right of the middle: the toolbar under it (two rows, wider
-    // than the selection) then stays clear of the left corner at every 界面大小.
-    const QPointF selectFrom(560, 180), selectTo(1160, 470);
+    // than the selection) then stays clear of the left corner at every 界面大小, and with the
+    // style panel under it, above the tool's rows.
+    const QPointF selectFrom(560, 60), selectTo(1160, 335);
     move(selectFrom);
     send(QEvent::MouseButtonPress, selectFrom, Qt::LeftButton, Qt::LeftButton);
     check(!session.keyHintsShown(), u"a left press hides them at once"_s);
@@ -2431,9 +2475,10 @@ int runKeyHints(const QStringList& args)
     session.annotation()->setTool(0); // 矩形
     check(session.keyHintsShown(), u"F1's show stays as a tool is chosen"_s);
     grab(u"tool");
-    check(rows() == u"shift,width,undo,delete,toolOff,hide", u"tool rows: "_s + rows());
+    check(rows() == u"shift,width,undo,duplicate,delete,toolOff,hide", u"tool rows: "_s + rows());
+    check(opacity() == 1, u"in view beside the tool's panel"_s);
     session.annotation()->setTool(6); // 文字 (T): no Shift
-    check(rows() == u"width,undo,delete,toolOff,hide", u"text tool rows: "_s + rows());
+    check(rows() == u"width,undo,duplicate,delete,toolOff,hide", u"text tool rows: "_s + rows());
     // A text being typed: none, and / is a character there.
     send(QEvent::MouseButtonPress, QPointF(620, 300), Qt::LeftButton, Qt::LeftButton);
     send(QEvent::MouseButtonRelease, QPointF(620, 300), Qt::LeftButton, Qt::NoButton);
@@ -2513,6 +2558,12 @@ int runKeyHints(const QStringList& args)
     settle(window);
     check(thirds() == 0, u"thirds: hidden with a tool in hand"_s);
     key(Qt::Key_1);
+    session.setGridLines(false);
+    for (const LineWeight weight : {LineWeight::Medium, LineWeight::Thick, LineWeight::Thin}) { // 选区边框粗细 (#823)
+        session.setLineWeight(weight);
+        settle(window);
+        grab(u"frame-" + lineWeightName(weight));
+    }
     say(u"key hint checks: %1"_s.arg(ok ? u"passed"_s : u"failed"_s));
     return finish(window, ok);
 }
@@ -2522,7 +2573,9 @@ int runKeyHints(const QStringList& args)
 // picture, off the screen, in the 界面风格 asked for: its title bar, toolbar
 // and canvas (edit-window.png). With --tool <kind> (arrow, rect, pen …), that
 // tool's style panel at the window's minimum width; with --opacity, strokes
-// and light fills see-through over the words (edit-opacity.png, #793). With
+// and light fills see-through over the words (edit-opacity.png, #793); with
+// --watermark, words over the whole picture (edit-watermark.png, #805); with
+// --blur, a box and a stroke of 模糊 and its button's tip (edit-blur*.png, #814). With
 // --align, frames being dragged near one another (edit-align-*.png); with
 // --crop, the pointer at the picture's edge and a part cut off (edit-crop-*.png).
 int runEditWindow(const QStringList& args)
@@ -2621,6 +2674,53 @@ int runEditWindow(const QStringList& args)
         draw(annot::Kind::Ellipse, {{u"fill"_s, u"soft"_s}, {u"fillOpacity"_s, 20}}, {QPoint(280, 295), QPoint(350, 330), QPoint(445, 365)});
         grab(u"edit-opacity"_s);
     }
+    if (args.contains(u"--watermark"_s)) {
+        setTool(annot::Kind::Text);
+        model->setPanel({{u"tiled"_s, true}}); // no words yet: typed first
+        grab(u"edit-watermark-type"_s);
+        model->commitText(english ? u"Internal use only"_s : russian ? u"Для служебного пользования"_s : u"仅供内部使用 😀"_s);
+        grab(u"edit-watermark"_s);
+        model->setPanel({{u"tileOpacity"_s, 80}, {u"tileAngle"_s, -90}, {u"tileGap"_s, 400}});
+        grab(u"edit-watermark-widest"_s);
+        model->setPanel({{u"tiled"_s, false}});
+        model->setPanel({{u"stroke"_s, 2}});
+        grab(u"edit-text-widest"_s); // the text tool's panel at its longest
+    }
+    if (args.contains(u"--blur"_s)) {
+        const auto cover = [&](const QString& shape, const QList<QPoint>& points) {
+            setTool(annot::Kind::Redact);
+            model->setPanel({{u"mode"_s, u"blur"_s}, {u"shape"_s, shape}});
+            press(points.first());
+            for (const QPoint& p : points.sliced(1))
+                model->move(p, {});
+            model->release(points.last());
+        };
+        const qsizetype before = model->document().items.size();
+        cover(u"box"_s, {QPoint(120, 130), QPoint(300, 200), QPoint(500, 230)});
+        cover(u"brush"_s, {QPoint(60, 330), QPoint(140, 330), QPoint(240, 330), QPoint(330, 330), QPoint(440, 330)});
+        ok = model->document().items.size() == before + 2 && ok;
+        grab(u"edit-blur"_s);
+        const QString words = QCoreApplication::translate("AnnotateStylePanel", "模糊");
+        QQuickItem* button = nullptr;
+        QList<QQuickItem*> left {window->contentItem()};
+        while (!button && !left.isEmpty()) {
+            QQuickItem* item = left.takeFirst();
+            if (item->property("words").toString() == words && item->isVisible())
+                button = item;
+            left += item->childItems();
+        }
+        ok = button && ok;
+        if (button) {
+            const QPointF at = button->mapToScene(QPointF(button->width() / 2, button->height() / 2));
+            for (const QPointF& p : {at + QPointF(0, 60), at + QPointF(3, 0), at}) {
+                QMouseEvent event(QEvent::MouseMove, p, window->mapToGlobal(p), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
+                QCoreApplication::sendEvent(window, &event);
+                pump(60);
+            }
+            pump(1200);
+            grab(u"edit-blur-tip"_s);
+        }
+    }
     if (args.contains(u"--align"_s)) {
         setTool(annot::Kind::Rect);
         const auto draw = [&](QPoint from, QPoint to, bool release) {
@@ -2692,6 +2792,8 @@ int runEditPin(const QStringList& args)
         return QRect(placedAt, QSize(qRound(window->width() * ratio), qRound(window->height() * ratio)));
     };
     hooks.window.moveTo = [&placedAt](QQuickWindow*, QPoint topLeft) { placedAt = topLeft; };
+    QPoint cursor;
+    hooks.window.cursor = [&cursor] { return cursor; };
     editor.setHooks(std::move(hooks));
     QQmlComponent component(&engine, u"WinShun"_s, u"EditWindow"_s);
     auto* window = qobject_cast<QQuickWindow*>(component.createWithInitialProperties({
@@ -2777,6 +2879,28 @@ int runEditPin(const QStringList& args)
         say(u"edit pin %1: key list %2 (%3 strings, the pin's 编辑 key %4)"_s.arg(name, pinKeys ? u"in its pin form"_s : u"NOT in its pin form"_s)
                 .arg(keyRows.size()).arg(editor.pinEditKeyText()));
         ok = saveGrab(window, out.filePath(name + u".png"_s)) && placed && pinKeys && ok;
+        // The band beside the toolbar and the panel, with a tool on: how much of it there is to take hold of, and a drag there.
+        const QQuickItem* band = visualItem(window->contentItem(), u"editPinBand"_s);
+        const auto send = [&](QEvent::Type type, QPointF at, Qt::MouseButton button, Qt::MouseButtons buttons) {
+            QMouseEvent event(type, at, window->mapToGlobal(at), button, buttons, Qt::NoModifier);
+            QCoreApplication::sendEvent(window, &event);
+        };
+        int free = 0;
+        const double rowY = band ? (editor.toolbarBelow() ? band->height() - 20 : 20) : 0; // the panel's row
+        for (double x = 4; band && x < window->width() - 4; x += 8) {
+            const QPoint before = placedAt;
+            send(QEvent::MouseButtonPress, QPointF(x, rowY), Qt::LeftButton, Qt::LeftButton);
+            cursor += QPoint(3, 0);
+            send(QEvent::MouseMove, QPointF(x + 2, rowY), Qt::NoButton, Qt::LeftButton);
+            const bool moved = placedAt == before + QPoint(3, 0);
+            cursor -= QPoint(3, 0);
+            send(QEvent::MouseMove, QPointF(x + 1, rowY), Qt::NoButton, Qt::LeftButton);
+            send(QEvent::MouseButtonRelease, QPointF(x + 1, rowY), Qt::LeftButton, Qt::NoButton);
+            if (moved)
+                free += 8;
+        }
+        say(u"%1: edit pin %2: %3 logical px of the panel's row to move it by"_s.arg(free >= 40 ? u"PASS"_s : u"FAIL"_s, name).arg(free));
+        ok = free >= 40 && ok;
         editor.close();
     };
     shot(u"edit-pin"_s, QRect(work.left() + work.width() / 4, work.top() + work.height() / 3, 1200, 560), false);
@@ -3390,6 +3514,47 @@ int runCaptureTools(const QStringList& args)
         taperedModel.setPanel({{u"lineMode"_s, u"straight"_s}, {u"hollowArrow"_s, false}, {u"taperedArrow"_s, true}});
         engine.rootContext()->setContextProperty(u"previewAnnotation"_s, &taperedModel);
         grab(u"arrow-tapered");
+
+        // Double arrows (#811): straight, slanted, dashed, hollow, a short one, bent and curved.
+        AnnotationModel doubleModel;
+        doubleModel.begin(taperedBase, 1, StyleMemory{});
+        doubleModel.setSelection(taperedBase.rect());
+        const auto pressD = [&](QPoint point) {
+            if (!doubleModel.pressFirst(point, {}))
+                doubleModel.pressSecond(point, {});
+        };
+        const auto drawD = [&](const QVariantMap& panel, const QList<QPoint>& points) {
+            doubleModel.escape(false);
+            doubleModel.setPanel(panel);
+            pressD(points[0]);
+            if (points.size() == 2)
+                doubleModel.move(points[1], {});
+            doubleModel.release(points.size() == 2 ? points[1] : points[0]);
+            for (qsizetype i = 1; i < points.size() && points.size() > 2; ++i) {
+                pressD(points[i]);
+                doubleModel.release(points[i]);
+            }
+            if (points.size() > 2)
+                doubleModel.finishPath();
+        };
+        doubleModel.setTool(arrowIndex);
+        drawD({{u"doubleArrow"_s, true}, {u"width"_s, 4}, {u"color"_s, u"#E53935"_s}}, {{60, 50}, {320, 50}});
+        drawD({{u"width"_s, 6}, {u"color"_s, u"#1E88E5"_s}}, {{60, 160}, {320, 100}});
+        drawD({{u"lineStyle"_s, u"dashed"_s}, {u"color"_s, u"#8E24AA"_s}}, {{60, 220}, {320, 220}});
+        drawD({{u"lineStyle"_s, u"solid"_s}, {u"hollowArrow"_s, true}, {u"width"_s, 16}, {u"color"_s, u"#E53935"_s}}, {{60, 310}, {320, 310}});
+        drawD({{u"hollowArrow"_s, false}, {u"width"_s, 6}, {u"color"_s, u"#212121"_s}}, {{360, 50}, {390, 50}});
+        drawD({{u"lineMode"_s, u"polyline"_s}, {u"color"_s, u"#43A047"_s}}, {{420, 60}, {580, 60}, {580, 150}, {820, 150}});
+        drawD({{u"lineMode"_s, u"bezier"_s}, {u"color"_s, u"#FB8C00"_s}}, {{420, 220}, {560, 300}, {680, 200}, {820, 290}});
+        drawD({{u"hollowArrow"_s, true}, {u"width"_s, 10}, {u"color"_s, u"#1E88E5"_s}}, {{420, 320}, {560, 370}, {680, 320}, {820, 370}});
+        {
+            const auto& items = doubleModel.document().items;
+            const bool ok = items.size() == 8 && std::ranges::all_of(items, [](const annot::Item& item) { return item.style.doubleArrow; });
+            say(u"double arrows: %1"_s.arg(ok ? u"ok"_s : u"FAIL"_s));
+            saved = saved && ok;
+        }
+        doubleModel.escape(false);
+        engine.rootContext()->setContextProperty(u"previewAnnotation"_s, &doubleModel);
+        grab(u"arrow-double");
 
         // Multi-node smooth spline curves (#785): click-by-click S-curve and U-curve
         // arrows (dashed, tapered, hollow) plus a smooth closed spline loop.
@@ -4281,7 +4446,7 @@ int run(const QStringList& args)
                              "       WinShunCapture --preview-recording <folder> --renderer d3d11 --auto [--gif] [--clicks]\n"
                              "       WinShunCapture --preview-long-capture <folder> --renderer d3d11 [--auto]\n"
                              "       WinShunCapture --preview-presenter <folder> [--laser] [--scale 2] [--renderer d3d11]\n"
-                             "       WinShunCapture --preview-formula <folder> [--components <dir>] [--english] [--dark] [--scale 1.5]\n"
+                             "       WinShunCapture --preview-formula <folder> [--components <dir>] [--english|--russian] [--dark] [--scale 1.5]\n"
                              "       (with --app-dir <Win顺's folder>, or WS_APP_DIR)\n");
         return 2;
     }

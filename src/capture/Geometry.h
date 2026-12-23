@@ -1,5 +1,7 @@
 #pragma once
 
+#include "LineWeight.h"
+
 #include <QDateTime>
 #include <QImage>
 #include <QPoint>
@@ -119,10 +121,6 @@ ToolbarPlace placeToolbar(const QRect& selection, QSize bar, const QRect& screen
 // stitch takes the top quarter of the frame from the first frame only,
 // taken before the panel shows (GitHub #519).
 QPoint placeLongCapturePanel(const QRect& selection, QSize panel, const QRect& screen, int gap);
-// How thick the line round a selection is, in screen pixels: a logical pixel
-// and a half, and never a single one, hard to see on a large or dense screen
-// (GitHub #592). CaptureOverlay.qml's `line` is the same.
-int selectionLine(double dpr);
 // Long capture's four click-through strips: outside the selection where
 // there is room, inside the screen edge when the selection touches it.
 std::array<QRect, 4> longCaptureBorder(const QRect& selection, const QRect& screen, int thickness);
@@ -188,7 +186,8 @@ QPoint zoomAbout(QPoint origin, QPoint cursor, double oldZoom, double newZoom);
 double nextOpacity(double opacity, int steps);
 
 // What surrounds a pin's picture, in physical pixels at a monitor's DPI
-// scale: a 1 logical pixel border and a soft shadow of 8 logical pixels.
+// scale: a 1 logical pixel border and a soft shadow of 8 logical pixels with
+// a light glow in its inner part, so that it shows on dark and on light.
 // Its window is the picture with both around it; the picture keeps its
 // physical size on every monitor, only these follow the DPI. Not `framed`
 // (边框和阴影 turned off for a pin): neither, the window is the picture.

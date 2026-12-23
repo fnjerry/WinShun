@@ -794,7 +794,7 @@ bool App::startRuntime(const StartOptions& options, bool firstRun, bool clipboar
     connect(m_index.get(), &IndexService::stateChanged, this, &App::applyIndexFolder);
     connect(m_index.get(), &IndexService::sharesChanged, this, &App::refreshShareStatuses);
     connect(m_index.get(), &IndexService::foldersChanged, this, &App::refreshFolderStatuses);
-    connect(m_index.get(), &IndexService::stateChanged, this, &App::refreshPreferredFolders);
+    connect(m_index.get(), &IndexService::stateChanged, this, &App::refreshIdleFolders);
     // Shares that could not be reached are tried again when the network changes.
     m_network = std::make_unique<NetworkNotifier>([index = m_index.get()] { index->shares().networkChanged(); });
     m_idleTrim = std::make_unique<IdleTrim>([this]() -> const char* {
@@ -946,9 +946,10 @@ bool App::startRuntime(const StartOptions& options, bool firstRun, bool clipboar
     m_preview = std::make_unique<FilePreview>();
     m_preview->setWindowFactory([this] { return createPreviewWindow(); });
     m_launcher->setPreview(m_preview.get());
-    // Done with it (a result opened, a command run): hidden, unless pinned.
+    // Done with it (a result opened, a command run): hidden, unless pinned to
+    // stay for the next one too.
     connect(m_launcher.get(), &Launcher::dismissRequested, this, [this] {
-        if (!m_launcher->pinned())
+        if (!m_launcher->pinned() || (m_settings.keepPinned && m_settings.pinnedCloses))
             hideLauncher();
         else
             launcherOpenedSomething();
@@ -1505,7 +1506,7 @@ bool App::startRuntime(const StartOptions& options, bool firstRun, bool clipboar
                 m_holdTimer.start();
             }
         } else if (id == kWinSHotkeyId)
-            toggleAtTaskbar(false);
+            m_settings.taskbarWinS ? toggleAtTaskbar(false) : openWindowsSearch();
         else if (id == kScreenClipHotkeyId)
             startScreenClip();
         else if (id == kFolderMenuHotkeyId)
@@ -1769,9 +1770,9 @@ bool App::createWindow()
     m_qml->addImageProvider(u"fileicon"_s, new FileIconProvider); // engine takes ownership
     m_qml->addImageProvider(u"thumbnail"_s, new ThumbnailProvider); // result rows' pictures, videos, PDFs
     m_qml->addImageProvider(u"clipthumb"_s, new ClipThumbnailProvider); // clipboard rows' pictures
-    m_qml->addImageProvider(u"preview"_s, m_preview->imageProvider()); // the picture in the preview (Alt+P)
-    m_qml->addImageProvider(u"panepreview"_s, m_launcher->contentPane()->filePreview()->imageProvider()); // the search panel's 预览 tab
-    m_qml->addImageProvider(u"clippreview"_s, m_clipboard->filePreview()->imageProvider()); // a copied file, beside the clipboard's list
+    m_preview->addImageProviders(m_qml.get()); // the picture in the preview (Alt+P)
+    m_launcher->contentPane()->filePreview()->addImageProviders(m_qml.get()); // the search panel's 预览 tab
+    m_clipboard->filePreview()->addImageProviders(m_qml.get()); // a copied file, beside the clipboard's list
     m_placement = std::make_unique<Placement>(Settings::dataDir() + u"\\state.ini"_s, u"Launcher"_s);
     m_placement->setAnimated(m_settings.openAnimation); // 弹出动画 (applySettings came before it)
     m_frame = std::make_unique<WindowFrame>(false);
@@ -2046,8 +2047,7 @@ QQuickWindow* App::createPreviewWindow()
 QQuickWindow* App::createQuickLookWindow()
 {
     // Its pictures from the preview there is now (turned off and on, a new one).
-    m_qml->removeImageProvider(u"quicklook"_s);
-    m_qml->addImageProvider(u"quicklook"_s, m_quickLook->preview()->imageProvider());
+    m_quickLook->preview()->addImageProviders(m_qml.get());
     return makePreviewWindow(*m_quickLook->preview(), m_quickLook.get(), m_quickLookFrame, u"QuickLook"_s);
 }
 
@@ -2588,7 +2588,7 @@ void App::applySettings(bool initial)
         });
     const bool taskbarChanged = globalHotkeysChanged
         || changed([](const Settings& s) {
-            return std::tie(s.taskbarStartTyping, s.taskbarSearchBox, s.taskbarSearchBoxStyle, s.taskbarSearchBoxSide,
+            return std::tie(s.winShiftS, s.taskbarStartTyping, s.taskbarSearchBox, s.taskbarSearchBoxStyle, s.taskbarSearchBoxSide,
                 s.explorerTyping, s.explorerTypingFrame, s.opusTyping, s.oneCommanderTyping, s.arkeTyping,
                 s.desktopTyping, s.pasteFileEnabled, s.pasteFileCtrlV, s.spacePreview, s.spacePreviewFolders,
                 s.spacePreviewSkipTypes, s.dialogBar, s.dialogTyping);
@@ -2658,13 +2658,16 @@ void App::applySettings(bool initial)
         m_backup->setKeep(m_settings.backupKeep);
         m_backup->setFolder(m_settings.backupFolder);
     }
+    if (pluginsListChanged)
+        updateCloudBackupPlugin();
     if (m_sync
         && (pluginsListChanged
             || changed([](const Settings& s) { return std::tie(s.settingsSync, s.backupFolder, s.settingsSyncFavorites); }))) {
         // Besides the backup folder, settings sync can go through the cloud
-        // backup plugin once it is on and has an address.
+        // backup plugin once it is installed, on and has an address.
         const PluginConfig* cloud = m_settings.plugin(u"winshun.cloudbackup");
-        const bool throughCloud = cloud && cloud->enabled && std::ranges::any_of(cloud->settings, [](const auto& setting) {
+        const bool installedAndOn = !m_pluginHost || m_pluginHost->catalog().enabled(u"winshun.cloudbackup");
+        const bool throughCloud = installedAndOn && cloud && cloud->enabled && std::ranges::any_of(cloud->settings, [](const auto& setting) {
             return (setting.first == u"webdavUrl" || setting.first == u"githubRepo") && !setting.second.trimmed().isEmpty();
         });
         m_sync->configure(m_settings.settingsSync, m_settings.backupFolder, throughCloud, m_settings.settingsSyncFavorites);
@@ -2695,7 +2698,11 @@ void App::applySettings(bool initial)
         m_launcher->setPreferredTypes(m_settings.preferredTypes);
     if (changed([](const Settings& s) { return s.preferredFolders; })) {
         m_launcher->setPreferredFolders(m_settings.preferredFolders);
-        refreshPreferredFolders();
+        refreshIdleFolders();
+    }
+    if (changed([](const Settings& s) { return s.newestFolders; })) {
+        m_launcher->setNewestFolders(m_settings.newestFolders);
+        refreshIdleFolders();
     }
     m_launcher->setFolderKeyword(m_settings.folderKeyword);
     if (changed([](const Settings& s) { return std::tie(s.excludedTypes, s.excludedFileNames); }))

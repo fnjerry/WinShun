@@ -435,6 +435,10 @@
 <context>
     <name>AiSettings</name>
     <message>
+        <source>最近修改只看这些文件夹</source>
+        <translation>Недавно измененные: только эти папки</translation>
+    </message>
+    <message>
         <source>悬停预览</source>
         <translation>Просмотр при наведении</translation>
     </message>
@@ -1307,8 +1311,12 @@
         <translation>Поверх всех окон при закреплении</translation>
     </message>
     <message>
-        <source>一直钉住搜索框</source>
-        <translation>Всегда закреплять строку поиска</translation>
+        <source>钉住搜索框</source>
+        <translation>Закрепление строки поиска</translation>
+    </message>
+    <message>
+        <source>打开后收起</source>
+        <translation>Закрывать закреплённую строку после открытия</translation>
     </message>
     <message>
         <source>一直显示</source>
@@ -1443,8 +1451,8 @@
         <translation>Восстанавливать предпросмотр при открытии буфера</translation>
     </message>
     <message>
-        <source>预览链接时读取网页标题</source>
-        <translation>Загружать заголовок страницы при предпросмотре ссылок</translation>
+        <source>链接显示网页标题</source>
+        <translation>Показывать заголовки страниц у ссылок</translation>
     </message>
     <message>
         <source>剪贴板大小</source>
@@ -4045,6 +4053,10 @@
         <translation>Сначала старые</translation>
     </message>
     <message>
+        <source>不输入时列出最近打开的，或选定文件夹里最近修改的文件（在 设置 › 结果列表 里选）</source>
+        <translation>Без запроса: недавно открытое или файлы, недавно измененные в выбранных папках (Настройки › Список результатов)</translation>
+    </message>
+    <message>
         <source>不输入时列出最近打开的，或最近修改的文件</source>
         <translation>Без запроса: список недавно открытых или измененных файлов</translation>
     </message>
@@ -4232,6 +4244,38 @@
     <message>
         <source>查看剪贴板历史</source>
         <translation>История буфера обмена</translation>
+    </message>
+    <message>
+        <source>明尺</source>
+        <translation>Calip</translation>
+    </message>
+    <message>
+        <source>看三维模型、图纸和电路板</source>
+        <translation>3D-модели, чертежи и платы</translation>
+    </message>
+    <message>
+        <source>收到一个 STEP 文件，不装大型 CAD 也能打开看、量尺寸。这是我第一款收费的软件：基础功能免费，Pro 买断一次，Windows 和 Mac 通用。文件只在本机处理，不用注册。</source>
+        <translation>Откройте и измерьте файл STEP без большой САПР. Это моя первая платная программа: основное бесплатно, Pro покупается один раз для Windows и Mac. Файлы остаются на компьютере, без регистрации.</translation>
+    </message>
+    <message>
+        <source>免费打开 STEP、STL、DXF 图纸和 KiCad 电路板</source>
+        <translation>Бесплатно открывает STEP, STL, DXF и платы KiCad</translation>
+    </message>
+    <message>
+        <source>剖开外壳看内部配合，点一下圆边就量出直径</source>
+        <translation>Разрез корпуса и диаметр щелчком по круглой кромке</translation>
+    </message>
+    <message>
+        <source>转成 STL 拿去 3D 打印，转成 GLB 发给同事</source>
+        <translation>Преобразует в STL для 3D-печати или в GLB для коллег</translation>
+    </message>
+    <message>
+        <source>Pro 能直接打开 SolidWorks 等专有格式，还能导出用料清单</source>
+        <translation>Pro открывает SolidWorks и выгружает список деталей</translation>
+    </message>
+    <message>
+        <source>免费 + 买断</source>
+        <translation>Бесплатно + Pro навсегда</translation>
     </message>
 </context>
 <context>
@@ -4611,7 +4655,7 @@
     </message>
     <message>
         <source>这个键不能用，换一个试试</source>
-        <translation>Эту клавишу нельзя использовать, попробуйте другую</translation>
+        <translation>Не подходит, нажмите другую</translation>
     </message>
     <message>
         <source>请同时按住 Ctrl、Alt 或 Win</source>
@@ -4627,7 +4671,7 @@
     </message>
     <message>
         <source>点击设置快捷键</source>
-        <translation>Нажмите, чтобы задать горячую клавишу</translation>
+        <translation>Задать горячую клавишу</translation>
     </message>
 </context>
 <context>
@@ -4639,6 +4683,14 @@
 </context>
 <context>
     <name>Main</name>
+    <message>
+        <source>选定文件夹里最近修改的</source>
+        <translation>Недавно измененные в выбранных папках</translation>
+    </message>
+    <message>
+        <source>收藏和选定文件夹里最近修改的</source>
+        <translation>Избранное и недавно измененные в выбранных папках</translation>
+    </message>
     <message>
         <source>没有找到应用</source>
         <translation>Приложения не найдены</translation>
@@ -4994,6 +5046,33 @@
     <message>
         <source>去官网看看</source>
         <translation>Открыть сайт</translation>
+    </message>
+</context>
+<context>
+    <name>NewestFoldersRow</name>
+    <message>
+        <source>最近修改只看这些文件夹</source>
+        <translation>Недавно измененные: только эти папки</translation>
+    </message>
+    <message>
+        <source>最近;最近修改;来源;下载;桌面;微信;企业微信;QQ;接收;收到的文件;文件夹;目录;folder;downloads;Listary</source>
+        <translation>недавние;измененные;источник;загрузки;рабочий стол;WeChat;WeCom;QQ;полученные файлы;папка;каталог;folder;downloads;Listary</translation>
+    </message>
+    <message>
+        <source>只列这些文件夹（包括子文件夹）里最近修改的文件；全部移除后，恢复为列出所有位置的</source>
+        <translation>Показаны только недавно измененные файлы из этих папок и их подпапок; удалите все, чтобы снова видеть файлы отовсюду</translation>
+    </message>
+    <message>
+        <source>现在列出所有位置最近修改的文件；只想看下载、桌面或微信收到的文件时，在这里选</source>
+        <translation>Сейчас показаны недавно измененные файлы отовсюду; выберите здесь папки, чтобы видеть только загрузки, рабочий стол или файлы из WeChat</translation>
+    </message>
+    <message>
+        <source>选择文件夹…</source>
+        <translation>Выберите папку…</translation>
+    </message>
+    <message>
+        <source>不在索引里，里面的文件列不出来：文件夹不存在、被排除了，或它所在的磁盘没有收录</source>
+        <translation>Нет в индексе, поэтому файлы из неё не показать: папка не существует, исключена или её диск не индексируется</translation>
     </message>
 </context>
 <context>
@@ -5641,6 +5720,40 @@
     <message>
         <source>文字按内容存成 .txt、.csv（表格）、.json、.html 等，图片存成 .png；文件名取第一行或当前时间，存好后直接改名。</source>
         <translation>Текст сохраняется как .txt, .csv, .json, .html и т. д.; изображения — как .png. Имя берется из первой строки или по времени; можно сразу переименовать.</translation>
+    </message>
+</context>
+<context>
+    <name>PdfPreview</name>
+    <message>
+        <source>PDF 的页面</source>
+        <translation>Страницы PDF</translation>
+    </message>
+    <message>
+        <source>第 %1 页</source>
+        <translation>Страница %1</translation>
+    </message>
+    <message>
+        <source>这一页显示不了，可能已损坏或内容太复杂</source>
+        <translation>Эту страницу нельзя показать: возможно, она повреждена или слишком сложная</translation>
+    </message>
+    <message>
+        <source>正在读取…</source>
+        <translation>Чтение…</translation>
+    </message>
+    <message>
+        <source>第 %1 / %2 页</source>
+        <translation>Страница %1 из %2</translation>
+    </message>
+</context>
+<context>
+    <name>PdfTextButton</name>
+    <message>
+        <source>只看文字，可以选中和复制</source>
+        <translation>Только текст: можно выделять и копировать</translation>
+    </message>
+    <message>
+        <source>按原样显示</source>
+        <translation>Показать страницы</translation>
     </message>
 </context>
 <context>
@@ -6827,6 +6940,26 @@
 <context>
     <name>PreviewBody</name>
     <message>
+        <source>返回清单</source>
+        <translation>К списку</translation>
+    </message>
+    <message>
+        <source>第 %1 / %2 张</source>
+        <translation>%1 из %2</translation>
+    </message>
+    <message>
+        <source>正在从压缩包里取出图片…</source>
+        <translation>Извлечение изображения из архива…</translation>
+    </message>
+    <message>
+        <source>上一张</source>
+        <translation>Предыдущее изображение</translation>
+    </message>
+    <message>
+        <source>下一张</source>
+        <translation>Следующее изображение</translation>
+    </message>
+    <message>
         <source>网上下载的文件，解除锁定后才能按原样显示</source>
         <translation>Файлы, скачанные из интернета: после разблокировки отображаются с форматированием</translation>
     </message>
@@ -7114,6 +7247,21 @@
     <message>
         <source>添加</source>
         <translation>Добавить</translation>
+    </message>
+</context>
+<context>
+    <name>ReceivedFolders</name>
+    <message>
+        <source>微信收到的文件</source>
+        <translation>Файлы из WeChat</translation>
+    </message>
+    <message>
+        <source>企业微信收到的文件</source>
+        <translation>Файлы из WeCom</translation>
+    </message>
+    <message>
+        <source>QQ 收到的文件</source>
+        <translation>Файлы из QQ</translation>
     </message>
 </context>
 <context>
@@ -7796,6 +7944,21 @@
     <message>
         <source>允许</source>
         <translation>Разрешить</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsNoResults</name>
+    <message>
+        <source>没有找到“%1”相关的设置</source>
+        <translation>Настроек для «%1» не найдено</translation>
+    </message>
+    <message>
+        <source>要找的可能是 Windows 的设置：</source>
+        <translation>Возможно, вы имели в виду настройку Windows:</translation>
+    </message>
+    <message>
+        <source>换个说法、少输几个字，或者用拼音首字母试试，例如 jtb 找“剪贴板”</source>
+        <translation>Попробуйте другие слова, или меньше символов</translation>
     </message>
 </context>
 <context>
@@ -8566,18 +8729,6 @@
         </translation>
     </message>
     <message>
-        <source>没有找到“%1”相关的设置</source>
-        <translation>Настроек для «%1» не найдено</translation>
-    </message>
-    <message>
-        <source>要找的可能是 Windows 的设置：</source>
-        <translation>Возможно, вы имели в виду настройку Windows:</translation>
-    </message>
-    <message>
-        <source>换个说法、少输几个字，或者用拼音首字母试试，例如 jtb 找“剪贴板”</source>
-        <translation>Попробуйте другие слова, или меньше символов</translation>
-    </message>
-    <message>
         <source>游戏;蹲下;误触;game</source>
         <translation>игры;катание;случайный нажатие;game</translation>
     </message>
@@ -8970,6 +9121,10 @@
         <translation>Win+S;Поиск Windows;скриншот;Win+Shift+S</translation>
     </message>
     <message>
+        <source>截图用着 Win+Shift+S，Win+S 由 Win顺 转给 Windows 搜索。还给 Windows 时资源管理器会重启</source>
+        <translation>Снимки экрана используют Win+Shift+S, а Win+S WinShun передаёт поиску Windows. При возврате проводник перезапустится</translation>
+    </message>
+    <message>
         <source>资源管理器重启后，Win+S 和 Win+Shift+S 回到 Windows 自带的</source>
         <translation>После перезапуска Проводника Win+S и Win+Shift+S снова становятся стандартными</translation>
     </message>
@@ -9282,16 +9437,20 @@
         <translation>Ctrl+G переходит в папку файловый менеджер</translation>
     </message>
     <message>
-        <source>跳转;转到;对话框;另存为;打开文件;资源管理器;Total Commander;Directory Opus;jump</source>
-        <translation>переход;перейти;диалоговое окно;сохранить как;открыть файл;проводник;Total Commander;Directory Opus;jump</translation>
+        <source>跳转;转到;对话框;另存为;打开文件;资源管理器;Total Commander;Directory Opus;XYplorer;Pulse;OneCommander;Arke;Tessoa;Rustyfiles;jump</source>
+        <translation>переход;перейти;диалоговое окно;сохранить как;открыть файл;проводник;Total Commander;Directory Opus;XYplorer;Pulse;OneCommander;Arke;Tessoa;Rustyfiles;jump</translation>
+    </message>
+    <message>
+        <source>支持资源管理器、Total Commander、Directory Opus、XYplorer、Pulse、OneCommander、Arke（0.11 及以上）、Tessoa（0.22 及以上）和 Rustyfiles；开着多个窗口或标签时，连续按 Ctrl+G 依次切换</source>
+        <translation>Работает с Проводником, Total Commander, Directory Opus, XYplorer, Pulse, OneCommander, Arke (0.11+), Tessoa (0.22+) и Rustyfiles; повторное нажатие Ctrl+G переключает между открытыми окнами и вкладками</translation>
     </message>
     <message>
         <source>对话框自动转到文件管理器的文件夹</source>
         <translation>Диалоговые окна автоматически переходят в папку файловый менеджер</translation>
     </message>
     <message>
-        <source>自动跳转;跟随;对话框;另存为;资源管理器</source>
-        <translation>авто-переход;следование;диалоговое окно;сохранить как;проводник</translation>
+        <source>自动跳转;跟随;对话框;另存为;资源管理器;Total Commander;Directory Opus;XYplorer;Pulse;OneCommander;Arke;Tessoa;Rustyfiles</source>
+        <translation>авто-переход;следование;диалоговое окно;сохранить как;проводник;Total Commander;Directory Opus;XYplorer;Pulse;OneCommander;Arke;Tessoa;Rustyfiles</translation>
     </message>
     <message>
         <source>什么时候转</source>
@@ -9787,6 +9946,10 @@
         <translation>Квадратные углы окон, меню, кнопок и полей ввода, как в Windows 10</translation>
     </message>
     <message>
+        <source>只影响按钮、输入框和卡片；Windows 10 上窗口和菜单外框固定为直角</source>
+        <translation>Действует на кнопки, поля ввода и карточки; рамки окон и меню в Windows 10 всегда с прямыми углами</translation>
+    </message>
+    <message>
         <source>圆角;直角;方角;尖角;Win10;Windows 10;win10风格;经典;corner;rounded;square</source>
         <translation>углы;закругленные;квадратные;острые;Win10;Windows 10;стиль Windows 10;классический;corner;rounded;square</translation>
     </message>
@@ -10203,8 +10366,8 @@
         <translation>метод ввода;IME;английский;буквы;китайский;пиньян;начальные</translation>
     </message>
     <message>
-        <source>中文输入法在搜索框里先用英文，直接打字母和拼音首字母；在框里切回中文照常可用，关掉后恢复原样</source>
-        <translation>Китайский метод ввода сначала работает в английском режиме в поисковой строке, поэтому буквы и начальные пиньян вводятся сразу; переключение обратно на китайский в строке всё ещё работает, и при закрытии возвращается к исходному состоянию</translation>
+        <source>中文输入法在搜索框里先用英文，直接打字母和拼音首字母；在框里切回中文照常可用，关掉后恢复原样；个别输入法不认这个切换，中文状态下直接打拼音字母也能搜</source>
+        <translation>Китайский метод ввода сначала работает в английском режиме в поисковой строке, поэтому буквы и начальные пиньян вводятся сразу; переключение обратно на китайский в строке всё ещё работает, и при закрытии возвращается к исходному состоянию; некоторые методы ввода не реагируют на это переключение, но пиньинь, набранный в китайском режиме, тоже ищется</translation>
     </message>
     <message>
         <source>扩展;脚本;PowerShell;Python;内置功能;模块;网页搜索;搜索引擎;网址;web;plugin;extension;module</source>
@@ -10691,12 +10854,36 @@
         <translation>Синхронизирует избранное, настройки (горячие клавиши и внешний вид) и опции плагинов. Не синхронизируется: диски и папки, которые индексируются, прокси-сервер, размер интерфейса, история буфера обмена, установленные плагины и их состояние, а также собственные настройки плагина скриншота. Перед тем как изменения с другой компьютера будут объединены, настройки этой компьютера сохраняются в резервную копию в папке данных.</translation>
     </message>
     <message>
-        <source>同步;多台电脑;公司电脑;家里;换电脑;云;sync</source>
-        <translation>sync;компьютеры;офис;дом;новый ПК;облако</translation>
+        <source>云备份（WebDAV / GitHub）</source>
+        <translation>Облачная копия (WebDAV / GitHub)</translation>
     </message>
     <message>
-        <source>几台电脑的收藏和设置保持一致，改一台，另一台几分钟内跟着变</source>
-        <translation>Держит избранное и настройки одинаковыми на ваших компьютерах: измените один, и остальные обновятся в течение нескольких минут</translation>
+        <source>云备份;WebDAV;坚果云;Nextcloud;NAS;alist;GitHub;云端;备份;同步;cloud;backup;sync</source>
+        <translation>облачная копия;WebDAV;Nutstore;Nextcloud;NAS;alist;GitHub;облако;резервная копия;синхронизация;cloud;backup;sync</translation>
+    </message>
+    <message>
+        <source>安装官方“云备份”插件，可将设置和收藏自动备份并同步到 WebDAV（坚果云、NAS 等）或 GitHub 私有仓库</source>
+        <translation>Установите официальный плагин «Облачная копия», чтобы автоматически сохранять и синхронизировать настройки и избранное через WebDAV или приватный репозиторий GitHub</translation>
+    </message>
+    <message>
+        <source>“云备份”插件未开启：在插件卡片上打开并填好 WebDAV 或 GitHub 私有仓库地址即可使用</source>
+        <translation>Плагин «Облачная копия» выключен: включите его на карточке плагина и укажите адрес WebDAV или приватного репозитория GitHub</translation>
+    </message>
+    <message>
+        <source>已配置 WebDAV / GitHub：在“云备份”插件卡片上可查看状态、立即备份或修改地址</source>
+        <translation>WebDAV / GitHub настроен: откройте карточку плагина «Облачная копия», чтобы проверить статус, сделать копию или изменить адрес</translation>
+    </message>
+    <message>
+        <source>已安装“云备份”插件：填上 WebDAV（坚果云、NAS 等）或 GitHub 私有仓库地址即可使用</source>
+        <translation>Плагин «Облачная копия» установлен: укажите адрес WebDAV или приватного репозитория GitHub на его карточке</translation>
+    </message>
+    <message>
+        <source>同步;多台电脑;公司电脑;家里;换电脑;云;WebDAV;GitHub;坚果云;云备份;sync;cloud</source>
+        <translation>sync;компьютеры;офис;дом;новый ПК;облако;WebDAV;GitHub;облачная копия</translation>
+    </message>
+    <message>
+        <source>几台电脑的收藏和设置保持一致，改一台，另一台几分钟内跟着变；可用同步盘文件夹，或通过上方“云备份”插件走 WebDAV / GitHub</source>
+        <translation>Синхронизирует избранное и настройки между компьютерами за несколько минут через синхронизируемую папку или WebDAV / GitHub с помощью плагина «Облачная копия» выше</translation>
     </message>
     <message>
         <source>没有同步成功：%1</source>
@@ -11967,8 +12154,28 @@
         <translation>При повторном открытии оно останавливается на строке, которую вы в последний раз выделили, и список прокручивается до неё; при закрытии: с первой строки. Не работает, если включено «Очищать поиск при каждом открытии»</translation>
     </message>
     <message>
-        <source>一直钉住搜索框</source>
-        <translation>Закрепить поисковую строку</translation>
+        <source>钉住搜索框</source>
+        <translation>Закрепление строки поиска</translation>
+    </message>
+    <message>
+        <source>不钉住</source>
+        <translation>Не закреплять</translation>
+    </message>
+    <message>
+        <source>一直钉住</source>
+        <translation>Всегда</translation>
+    </message>
+    <message>
+        <source>打开后收起</source>
+        <translation>До открытия</translation>
+    </message>
+    <message>
+        <source>点别的窗口或打开结果后自动收起；这一次想留住它，按 Ctrl+T</source>
+        <translation>Закрывается, когда вы щёлкаете другое окно или открываете результат; чтобы оставить её в этот раз, нажмите Ctrl+T</translation>
+    </message>
+    <message>
+        <source>点别的窗口不收起，从它打开了东西才收起，按 Esc 也能关。想先看看别的窗口再选、选好就不用它了，选这个</source>
+        <translation>Остаётся, когда вы щёлкаете другое окно, и закрывается, как только вы что-то из неё открыли, или по Esc. Удобно, если перед выбором нужно посмотреть в другие окна</translation>
     </message>
     <message>
         <source>钉住;一直;保持;不消失;不收起;不关闭;连续打开;Ctrl+T;pin;keep open;stay open</source>
@@ -12835,16 +13042,16 @@
         <translation>При открытом пред. закрывать буфер обмена; при следующем открытии пред. снова появится</translation>
     </message>
     <message>
-        <source>预览链接时读取网页标题</source>
-        <translation>При пред. ссылки читать заголовок веб-страницы</translation>
+        <source>链接显示网页标题</source>
+        <translation>Показывать заголовки страниц у ссылок</translation>
     </message>
     <message>
         <source>链接;网址;网页;标题;摘要;简介;联网;预览;link;url;title;summary</source>
         <translation>ссылка;адрес;веб-страница;заголовок;резюме;описание;сеть;пред.</translation>
     </message>
     <message>
-        <source>看链接的预览时访问这个网址，显示网页的标题和简介，之后列表里也按标题显示</source>
-        <translation>При пред. ссылки посещается ее адрес и показывается заголовок и описание веб-страницы; в списке также показывается заголовок</translation>
+        <source>列表里显示网页标题和网址；看预览时访问这个网址，读出标题和简介</source>
+        <translation>В списке видны заголовок страницы и адрес; при предпросмотре страница загружается, чтобы прочитать заголовок и описание</translation>
     </message>
     <message>
         <source>不访问链接的网址，列表和预览只显示网址</source>
@@ -13463,8 +13670,8 @@
         <translation>Не более одного раза в день отправляется односторонний хеш идентификатора компьютера (невозможно восстановить), версия и версия Windows.</translation>
     </message>
     <message>
-        <source>选同步盘里的文件夹（OneDrive、坚果云，或用 alist、RaiDrive 挂载的 WebDAV 盘），备份就跟着同步到云上。</source>
-        <translation>Выберите папку для синхронизации (OneDrive, Nutstore или диск WebDAV, смонтированный с помощью alist или RaiDrive); резервные копии также будут синхронизироваться в облако.</translation>
+        <source>选同步盘里的文件夹（OneDrive、坚果云等），备份会跟着同步到云上；要直连 WebDAV 或 GitHub 私有仓库，请用下方的“云备份”插件。</source>
+        <translation>Выберите папку на синхронизируемом диске (OneDrive и т. п.), чтобы копии уходили в облако; для прямого подключения к WebDAV или GitHub используйте плагин «Облачная копия» ниже.</translation>
     </message>
     <message>
         <source>双击;连按;呼出;剪切板;自定义;double tap;double ctrl;double alt;double shift;caps lock</source>
@@ -14538,6 +14745,10 @@
 <context>
     <name>VideoPreview</name>
     <message>
+        <source>播放不了这个音频：这台电脑没有它的解码器，或者文件已损坏</source>
+        <translation>Не удалось воспроизвести этот звук: на этом ПК нет декодера для него, или файл поврежден</translation>
+    </message>
+    <message>
         <source>播放不了这个视频：这台电脑没有它的解码器，或者文件已损坏</source>
         <translation>Не удалось воспроизвести это видео: на этом ПК нет декодера для него, или файл поврежден</translation>
     </message>
@@ -15346,6 +15557,14 @@
     <message>
         <source>更新前它以管理员身份运行，现在是普通权限。点这里以管理员身份重新启动，Windows 会请你确认一次。</source>
         <translation>До обновления оно запускалось от имени администратора, теперь — обычное. Нажмите здесь, чтобы перезапустить от имени администратора; Windows попросит подтвердить один раз.</translation>
+    </message>
+    <message>
+        <source>开机自启没有开启</source>
+        <translation>Не удалось включить автозапуск</translation>
+    </message>
+    <message>
+        <source>Windows 或安全软件拦下了启动项设置。请检查安全软件的启动项防护；如仍无法开启，可在 设置 › 常规 › 诊断日志 导出 WinShun-diagnostics.zip 发给开发者。</source>
+        <translation>Windows или защитная программа заблокировали запись автозапуска. Проверьте защиту автозагрузки; если включить всё равно не удаётся, экспортируйте WinShun-diagnostics.zip в Настройки › Общие › Журнал диагностики и отправьте разработчику.</translation>
     </message>
     <message>
         <source>开机自启没有关闭</source>
@@ -16327,6 +16546,26 @@
     <message>
         <source>合并保存为一个文件…</source>
         <translation>Сохранить всё в один файл…</translation>
+    </message>
+    <message>
+        <source>用 %1 比较</source>
+        <translation>Сравнить в %1</translation>
+    </message>
+    <message>
+        <source>1 先复制的</source>
+        <translation>1 скопировано раньше</translation>
+    </message>
+    <message>
+        <source>2 后复制的</source>
+        <translation>2 скопировано позже</translation>
+    </message>
+    <message>
+        <source>没能写入临时文件，无法比较，请检查磁盘空间</source>
+        <translation>Не удалось записать временные файлы для сравнения; проверьте место на диске</translation>
+    </message>
+    <message>
+        <source>%1 没能启动（错误 %2），请确认它能正常打开</source>
+        <translation>%1 не запустился (ошибка %2); проверьте, открывается ли он сам</translation>
     </message>
     <message>
         <source>保存到哪个文件夹</source>
@@ -18221,6 +18460,38 @@
         <translation>Дата изменения</translation>
     </message>
     <message>
+        <source>这张图片显示不了：这台电脑读不了它的格式，或者它已经损坏</source>
+        <translation>Не удалось показать изображение: этот ПК не читает его формат, или оно повреждено</translation>
+    </message>
+    <message>
+        <source>这张图片加了密码，解压时输入密码才能看</source>
+        <translation>Изображение защищено паролем: извлеките его с паролем, чтобы посмотреть</translation>
+    </message>
+    <message>
+        <source>这张图片太大（超过 64 MB），解压出来再看</source>
+        <translation>Изображение слишком большое (больше 64 МБ): извлеките его, чтобы посмотреть</translation>
+    </message>
+    <message>
+        <source>没能从压缩包里取出这张图片：压缩包可能改动过或已损坏</source>
+        <translation>Не удалось извлечь изображение из архива: архив мог измениться или повредиться</translation>
+    </message>
+    <message>
+        <source>这会儿取不出这张图片：读压缩包的后台程序没能启动，稍后再点一次</source>
+        <translation>Сейчас не удаётся извлечь изображение: фоновая программа чтения архивов не запустилась. Попробуйте ещё раз чуть позже</translation>
+    </message>
+    <message>
+        <source>标题</source>
+        <translation>Название</translation>
+    </message>
+    <message>
+        <source>艺术家</source>
+        <translation>Исполнитель</translation>
+    </message>
+    <message>
+        <source>专辑</source>
+        <translation>Альбом</translation>
+    </message>
+    <message>
         <source>创建时间</source>
         <translation>Дата создания</translation>
     </message>
@@ -18291,6 +18562,46 @@
     <message>
         <source>里面的文件</source>
         <translation>Внутри</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n 页</source>
+        <translation>
+            <numerusform>%n страница</numerusform>
+            <numerusform>%n страницы</numerusform>
+            <numerusform>%n страниц</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>这份 PDF 太大（超过 64 MB），没有读取里面的文字</source>
+        <translation>PDF слишком большой (более 64 МБ), текст из него не прочитан</translation>
+    </message>
+    <message>
+        <source>这份 PDF 里没有可以复制的文字，多半是扫描的图片</source>
+        <translation>В этом PDF нет текста, который можно скопировать: скорее всего, это скан</translation>
+    </message>
+    <message>
+        <source>没能读出这份 PDF 里的文字</source>
+        <translation>Не удалось прочитать текст этого PDF</translation>
+    </message>
+    <message>
+        <source>预览</source>
+        <translation>Просмотр</translation>
+    </message>
+    <message>
+        <source>读取 PDF 的后台程序没能启动，稍后再试；一直这样，请重启 Win顺</source>
+        <translation>Фоновая программа, читающая PDF, не запустилась. Попробуйте чуть позже; если это повторяется, перезапустите WinShun</translation>
+    </message>
+    <message>
+        <source>加了密码，要用 PDF 阅读器打开并输入密码才能看</source>
+        <translation>Защищён паролем: откройте файл и введите пароль</translation>
+    </message>
+    <message>
+        <source>没能读出来：文件可能正被别的程序占用，或者内容太复杂</source>
+        <translation>Не прочитан: занят другой программой или слишком сложный</translation>
+    </message>
+    <message>
+        <source>读不出来：文件已损坏，或者不是真正的 PDF</source>
+        <translation>Прочитать нельзя: файл повреждён или на самом деле не PDF</translation>
     </message>
     <message>
         <source>%1，%2</source>
@@ -21142,6 +21453,22 @@
         <translation>Выключение, перезагрузка, сон</translation>
     </message>
     <message>
+        <source>算出选中的算式</source>
+        <translation>Посчитать выделенное</translation>
+    </message>
+    <message>
+        <source>设一个快捷键：在任何程序里选中算式按一下，结果就写在算式后面</source>
+        <translation>Задайте сочетание клавиш: выделите пример в любой программе, нажмите — и ответ появится после него</translation>
+    </message>
+    <message>
+        <source>替换你在其他程序里选中的文字</source>
+        <translation>Заменять текст, выделенный в других программах</translation>
+    </message>
+    <message>
+        <source>由 Win顺 粘贴过去，剪贴板里原来的内容会放回</source>
+        <translation>Вставляет WinShun и возвращает в буфер обмена прежнее содержимое</translation>
+    </message>
+    <message>
         <source>读取你在其他程序里选中的文字</source>
         <translation>Читать выделенный текст в других программах</translation>
     </message>
@@ -21923,6 +22250,10 @@
 </context>
 <context>
     <name>ws::SettingsEditor</name>
+    <message>
+        <source>选择文件夹，“最近修改”只列里面的文件</source>
+        <translation>Выберите папку: в «Недавно измененных» будут только файлы из неё</translation>
+    </message>
     <message>
         <source>没能复制命令，请重试</source>
         <translation>Не удалось скопировать команду. Повторите попытку.</translation>

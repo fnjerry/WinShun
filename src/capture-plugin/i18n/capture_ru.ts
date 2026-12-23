@@ -45,6 +45,14 @@
         <translation>Заострённая стрелка: плавно расширяется к острию</translation>
     </message>
     <message>
+        <source>双向</source>
+        <translation>Двойная</translation>
+    </message>
+    <message>
+        <source>双向箭头：两头都有箭头</source>
+        <translation>Двойная стрелка: острие с обоих концов</translation>
+    </message>
+    <message>
         <source>尺寸线</source>
         <translation>Размер</translation>
     </message>
@@ -59,6 +67,10 @@
     <message>
         <source>模糊</source>
         <translation>Размытие</translation>
+    </message>
+    <message>
+        <source>把画面糊开，还看得出大概的颜色；密码、证件号请用马赛克或纯色</source>
+        <translation>Размывает картинку, цвета остаются видны; пароли и номера документов лучше закрыть мозаикой или заливкой</translation>
     </message>
     <message>
         <source>纯色</source>
@@ -155,6 +167,38 @@
     <message>
         <source>描边颜色：开启后，色块改为选描边的颜色</source>
         <translation>Цвет обводки: при включении выбирается цвет обводки</translation>
+    </message>
+    <message>
+        <source>水印</source>
+        <translation>Водяной знак</translation>
+    </message>
+    <message>
+        <source>改回一处文字</source>
+        <translation>Снова одна надпись</translation>
+    </message>
+    <message>
+        <source>文字斜着铺满整张图，下次一点就用上次的字</source>
+        <translation>Текст повторяется под наклоном по всему изображению; в следующий раз тот же текст ставится одним щелчком</translation>
+    </message>
+    <message>
+        <source>水印的不透明度 %1%（点一下换一档，滚轮微调）</source>
+        <translation>Непрозрачность водяного знака %1% (щелчок — следующее значение, колесо — точнее)</translation>
+    </message>
+    <message>
+        <source>倾斜 %1°</source>
+        <translation>Наклон %1°</translation>
+    </message>
+    <message>
+        <source>文字的倾斜角度（点一下换一档，滚轮微调）</source>
+        <translation>Угол наклона текста (щелчок — следующее значение, колесо — точнее)</translation>
+    </message>
+    <message>
+        <source>间距 %1</source>
+        <translation>Шаг %1</translation>
+    </message>
+    <message>
+        <source>两处文字隔多远（点一下换一档，滚轮微调）</source>
+        <translation>Расстояние между надписями (щелчок — следующее значение, колесо — точнее)</translation>
     </message>
     <message>
         <source>自动</source>
@@ -314,11 +358,11 @@
     </message>
     <message>
         <source>直线</source>
-        <translation>Прямая линия</translation>
+        <translation>Прямая</translation>
     </message>
     <message>
         <source>折线</source>
-        <translation>Ломаная линия</translation>
+        <translation>Ломаная</translation>
     </message>
     <message>
         <source>曲线</source>
@@ -831,6 +875,10 @@
         <translation>Новая группа</translation>
     </message>
     <message>
+        <source>水印</source>
+        <translation>Водяной знак</translation>
+    </message>
+    <message>
         <source>改起始值</source>
         <translation>Изменить начальное значение</translation>
     </message>
@@ -1045,6 +1093,10 @@
         <translation>Отменить / повторить</translation>
     </message>
     <message>
+        <source>把选中的对象复制一份</source>
+        <translation>Дублировать выбранный объект</translation>
+    </message>
+    <message>
         <source>删除选中的对象</source>
         <translation>Удалить выбранный объект</translation>
     </message>
@@ -1168,6 +1220,14 @@
         <translation>Завершить текст; иначе остановить редактирование, пин останется прежним</translation>
     </message>
     <message>
+        <source>拖工具条旁的空白处</source>
+        <translation>Перетащите пустое место рядом с панелью</translation>
+    </message>
+    <message>
+        <source>挪动正在编辑的贴图</source>
+        <translation>Перемещает редактируемый пин</translation>
+    </message>
+    <message>
         <source>贴图的编辑键：再按一次也是完成</source>
         <translation>Ключ редактирования пина: повторное нажатие тоже завершает</translation>
     </message>
@@ -1262,6 +1322,46 @@
 </context>
 <context>
     <name>CaptureOptions</name>
+    <message>
+        <source>Win+Shift+S 平时归 Windows 的截图工具。接管后按它就用这里的截图，Win+S 照旧打开 Windows 搜索；Win顺 没运行时，这两个键都没有反应。接管时资源管理器会重启，打开的文件夹窗口会关闭</source>
+        <translation>Обычно Win+Shift+S принадлежит «Ножницам» Windows. После перехвата это сочетание запускает здешний снимок, а Win+S по-прежнему открывает поиск Windows; пока WinShun не запущен, оба сочетания не работают. При перехвате проводник перезапустится, открытые окна папок закроются</translation>
+    </message>
+    <message>
+        <source>没能修改 Windows 的设置，Win+Shift+S 还归 Windows 的截图工具</source>
+        <translation>Не удалось изменить параметр Windows; Win+Shift+S по-прежнему принадлежит «Ножницам»</translation>
+    </message>
+    <message>
+        <source>正在重启资源管理器，马上就好…</source>
+        <translation>Проводник перезапускается, секунду…</translation>
+    </message>
+    <message>
+        <source>资源管理器重启后生效，重新登录 Windows 也行</source>
+        <translation>Вступит в силу после перезапуска проводника или нового входа в Windows</translation>
+    </message>
+    <message>
+        <source>已从 Windows 接管，Win+S 照旧打开 Windows 搜索。还给 Windows 时资源管理器会重启，打开的文件夹窗口会关闭</source>
+        <translation>Перехвачено у Windows; Win+S по-прежнему открывает поиск Windows. При возврате проводник перезапустится, открытые окна папок закроются</translation>
+    </message>
+    <message>
+        <source>Win+Shift+S 还由 Win顺 接管着，现在按它打开 Windows 的截图工具。还给 Windows 时资源管理器会重启，打开的文件夹窗口会关闭</source>
+        <translation>WinShun всё ещё удерживает Win+Shift+S, сейчас это сочетание открывает «Ножницы». При возврате проводник перезапустится, открытые окна папок закроются</translation>
+    </message>
+    <message>
+        <source>还给 Windows</source>
+        <translation>Вернуть Windows</translation>
+    </message>
+    <message>
+        <source>现在重启资源管理器</source>
+        <translation>Перезапустить проводник сейчас</translation>
+    </message>
+    <message>
+        <source>再试一次</source>
+        <translation>Повторить</translation>
+    </message>
+    <message>
+        <source>接管</source>
+        <translation>Перехватить</translation>
+    </message>
     <message>
         <source>重启后恢复贴图</source>
         <translation>Восстанавливать пины после перезагрузки</translation>
@@ -1495,8 +1595,8 @@
         <translation>Сброс: вернуться к исходному размеру; Закрыть: удалить закрепленное; Свернуть: сжать в маленькую квадратную панель, кликните чтобы развернуть. Клавиши внутри закрепленного настраиваются в категории Клавиши</translation>
     </message>
     <message>
-        <source>演示 / 白板的快捷键</source>
-        <translation>Горячие клавиши демонстрации/доски</translation>
+        <source>演示 / 白板</source>
+        <translation>Презентация / Доска</translation>
     </message>
     <message>
         <source>在屏幕上直接画、用激光笔指，W/K 切白板黑板，Esc 让鼠标去操作下面的程序；画的时候再按一次结束。录屏或共享时请选显示器采集或共享整个屏幕</source>
@@ -1521,6 +1621,42 @@
     <message>
         <source>使用系统默认</source>
         <translation>Использовать настройки системы</translation>
+    </message>
+    <message>
+        <source>截图保存格式</source>
+        <translation>Формат файла скриншота</translation>
+    </message>
+    <message>
+        <source>和屏幕上一模一样，文件也最大。</source>
+        <translation>Точно как на экране; самые большие файлы. </translation>
+    </message>
+    <message>
+        <source>什么软件都能打开；文字边缘会稍有损失，透明的地方变成白色。</source>
+        <translation>Открывается везде; края текста чуть теряют чёткость, прозрачное становится белым. </translation>
+    </message>
+    <message>
+        <source>文件最小：窗口和文字一点不变，照片和视频画面看着一样；个别旧软件打不开。</source>
+        <translation>Самые маленькие файлы: окна и текст без потерь, фото и видео выглядят так же; некоторые старые программы его не открывают. </translation>
+    </message>
+    <message>
+        <source>长截图太长、这种格式存不下时，自动存成 PNG。</source>
+        <translation>Слишком длинный для него снимок сохраняется в PNG. </translation>
+    </message>
+    <message>
+        <source>“另存为”也默认用它。</source>
+        <translation>«Сохранить как» тоже предлагает его.</translation>
+    </message>
+    <message>
+        <source>图片格式</source>
+        <translation>формат изображения</translation>
+    </message>
+    <message>
+        <source>压缩</source>
+        <translation>сжатие</translation>
+    </message>
+    <message>
+        <source>文件大小</source>
+        <translation>размер файла</translation>
     </message>
     <message>
         <source>截图文件命名格式</source>
@@ -1639,6 +1775,30 @@
         <translation>Остаться для аннотации</translation>
     </message>
     <message>
+        <source>选区边框粗细</source>
+        <translation>Толщина рамки выделения</translation>
+    </message>
+    <message>
+        <source>框选时选区外面那圈线的粗细，长截图和录屏也一样。屏幕大、分辨率高，觉得边框不好找时选粗一点。只在屏幕上，不会出现在图片里。</source>
+        <translation>Толщина линии вокруг выделения, также для длинных снимков и записи экрана. Выберите рамку потолще, если её трудно заметить на большом экране или при высоком разрешении. Только на экране, на снимок не попадает.</translation>
+    </message>
+    <message>
+        <source>边框;线条;粗细;太细;看不清;加粗;选框;border;thickness;frame</source>
+        <translation>рамка;линия;толщина;тонкая;толстая;граница;выделение;border;thickness;frame</translation>
+    </message>
+    <message>
+        <source>细</source>
+        <translation>Тонкая</translation>
+    </message>
+    <message>
+        <source>中</source>
+        <translation>Средняя</translation>
+    </message>
+    <message>
+        <source>粗</source>
+        <translation>Толстая</translation>
+    </message>
+    <message>
         <source>选区显示三分线</source>
         <translation>Показать третьи линии на выделении</translation>
     </message>
@@ -1675,8 +1835,8 @@
         <translation>Сохранять HDR-изображение на экранах с HDR</translation>
     </message>
     <message>
-        <source>在开着 HDR 的屏幕上保存截图时，PNG 旁边再存一份同名的 .jxr，亮的地方保持原来的亮度，可用 Windows 自带的“照片”查看。复制和贴图不变。</source>
-        <translation>При сохранении скриншота на экране с включенным HDR рядом с PNG сохраняется файл .jxr того же имени, яркие участки остаются яркими. Можно открыть в приложении «Фото» Windows. Копии и закрепления не изменяются.</translation>
+        <source>在开着 HDR 的屏幕上保存截图时，图片旁边再存一份同名的 .jxr，亮的地方保持原来的亮度，可用 Windows 自带的“照片”查看。复制和贴图不变。</source>
+        <translation>При сохранении скриншота на экране с включенным HDR рядом с ним сохраняется файл .jxr того же имени, яркие участки остаются яркими. Можно открыть в приложении «Фото» Windows. Копии и закрепления не изменяются.</translation>
     </message>
     <message>
         <source>识别窗口里的元素</source>
@@ -1776,8 +1936,8 @@
         <translation>Задержка захвата</translation>
     </message>
     <message>
-        <source>从托盘菜单“截图 › 其他截图方式”选几秒后截图，或截图时按 D，适合截菜单和悬停提示。再次按截图快捷键或点击倒计时可取消。</source>
-        <translation>Выберите задержку в меню трея «Скриншот › Другие способы захвата» или нажмите D при захвате. Подходит для меню и подсказок. Нажмите снова клавишу захвата или кликните по обратному отсчету, чтобы отменить.</translation>
+        <source>从托盘菜单“截图 › 其他截图方式”选几秒后截图，或截图时按 Ctrl+Shift+D，适合截菜单和悬停提示。再次按截图快捷键或点击倒计时可取消。</source>
+        <translation>Выберите задержку в меню трея «Скриншот › Другие способы захвата» или нажмите Ctrl+Shift+D при захвате. Подходит для меню и подсказок. Нажмите снова клавишу захвата или кликните по обратному отсчету, чтобы отменить.</translation>
     </message>
     <message>
         <source>%1 秒</source>
@@ -2074,20 +2234,20 @@
         <translation>Вешать скриншоты в верхней части экрана</translation>
     </message>
     <message>
-        <source>鼠标停在屏幕顶边中间时放下</source>
-        <translation>Опустить при наведении указателя на середину верхнего края экрана</translation>
+        <source>鼠标停在屏幕顶边时放下</source>
+        <translation>Опустить при наведении указателя на верхний край экрана</translation>
     </message>
     <message>
-        <source>鼠标在屏幕顶边中间三分之一处停一下，晾衣绳就滑下来，移开后自动收起。只是路过、按着鼠标键或有程序全屏时不会放下</source>
-        <translation>Задержите указатель в средней трети верхнего края экрана — верёвка опустится, а когда указатель уйдёт, поднимется. Не опускается, если указатель лишь проходит мимо, зажата кнопка мыши или программа открыта во весь экран</translation>
+        <source>停在顶边中间，晾衣绳直接滑下来；停在两边或角上，先出现一个小衣架，往下移到它上面才放下，不会误触。移开后自动收起。只是路过、按着鼠标键或有程序全屏时不会放下</source>
+        <translation>В середине края верёвка опускается сразу; по бокам и в углах сначала появляется маленькая вешалка — наведите указатель на неё, и верёвка опустится, так что случайно она не появится. Когда указатель уйдёт, верёвка поднимется. Не опускается, если указатель лишь проходит мимо, зажата кнопка мыши или программа открыта во весь экран</translation>
     </message>
     <message>
         <source>同时要按住的键</source>
         <translation>Клавиша, которую нужно удерживать</translation>
     </message>
     <message>
-        <source>选 Ctrl 或 Shift 后，要按住它、鼠标又停在顶边中间才放下，平时鼠标碰到顶边不会放下。放下后可以松开键</source>
-        <translation>С выбранной Ctrl или Shift верёвка опускается, только если держать эту клавишу и задержать указатель в середине верхнего края; просто так, от касания края, она не опустится. Когда опустилась, клавишу можно отпустить</translation>
+        <source>选 Ctrl 或 Shift 后，要按住它、鼠标又停在顶边才放下，停在哪一段都行；平时鼠标碰到顶边不会放下。放下后可以松开键</source>
+        <translation>С выбранной Ctrl или Shift верёвка опускается, только если держать эту клавишу и задержать указатель в любом месте верхнего края; просто так, от касания края, она не опустится. Когда опустилась, клавишу можно отпустить</translation>
     </message>
     <message>
         <source>按住;按键;误触;不想显示;Ctrl;Shift;hold;key</source>
@@ -2584,11 +2744,11 @@
     <name>FormulaPanel</name>
     <message>
         <source>论文、公式编辑器</source>
-        <translation>Научные статьи, редакторы</translation>
+        <translation>Статьи, редакторы</translation>
     </message>
     <message>
         <source>笔记软件，$$ 包围</source>
-        <translation>Приложения для заметок, в $$</translation>
+        <translation>Заметки, в $$</translation>
     </message>
     <message>
         <source>Word 公式</source>
@@ -2596,7 +2756,7 @@
     </message>
     <message>
         <source>粘贴到 Word 即为公式</source>
-        <translation>Редактируется в Word</translation>
+        <translation>Правится в Word</translation>
     </message>
     <message>
         <source>Typst 文档</source>
@@ -2641,6 +2801,10 @@
     <message>
         <source>复制格式</source>
         <translation>Копировать как</translation>
+    </message>
+    <message>
+        <source>将复制的内容</source>
+        <translation>Что будет скопировано</translation>
     </message>
     <message>
         <source>导出</source>
@@ -2887,7 +3051,7 @@
     </message>
     <message>
         <source>已复制识别的文字</source>
-        <translation>Распознанный текст скопирован</translation>
+        <translation>Текст скопирован</translation>
     </message>
     <message>
         <source>已复制为表格</source>
@@ -2900,6 +3064,10 @@
     <message>
         <source>没识别到文字</source>
         <translation>Текст не найден</translation>
+    </message>
+    <message>
+        <source>认得不太准，可能是日文等别的语言。点“编辑”可以换识别语言</source>
+        <translation>Возможны ошибки: вероятно, это другой язык, например японский. Выбрать его можно через «Редактировать»</translation>
     </message>
     <message>
         <source>编辑</source>
@@ -3011,6 +3179,14 @@
     <message>
         <source>识别语言：认韩文、俄文、阿拉伯文等其他语言…</source>
         <translation>Язык распознавания: читать корейский, русский, арабский и другие языки…</translation>
+    </message>
+    <message>
+        <source>认得不太准，可能是日文等别的语言，也可能是图太糊</source>
+        <translation>Возможны ошибки: другой язык, например японский, или нечёткая картинка</translation>
+    </message>
+    <message>
+        <source>换识别语言…</source>
+        <translation>Выбрать язык…</translation>
     </message>
     <message>
         <source>合并段落内的换行</source>
@@ -3619,26 +3795,6 @@
         <translation>Сохранить как PDF</translation>
     </message>
     <message>
-        <source>PNG 图片</source>
-        <translation>PNG-картинка</translation>
-    </message>
-    <message>
-        <source>PDF 文档</source>
-        <translation>PDF-документ</translation>
-    </message>
-    <message>
-        <source>JPEG 图片</source>
-        <translation>JPEG-картинка</translation>
-    </message>
-    <message>
-        <source>BMP 图片</source>
-        <translation>BMP-картинка</translation>
-    </message>
-    <message>
-        <source>TIFF 图片</source>
-        <translation>TIFF-картинка</translation>
-    </message>
-    <message>
         <source>找不到“屏幕截图”文件夹</source>
         <translation>Папка «Скриншоты» не найдена</translation>
     </message>
@@ -4089,6 +4245,30 @@
 <context>
     <name>ws::capture::PictureWrite</name>
     <message>
+        <source>PNG 图片</source>
+        <translation>PNG-картинка</translation>
+    </message>
+    <message>
+        <source>PDF 文档</source>
+        <translation>PDF-документ</translation>
+    </message>
+    <message>
+        <source>JPEG 图片</source>
+        <translation>JPEG-картинка</translation>
+    </message>
+    <message>
+        <source>WebP 图片（文件小）</source>
+        <translation>WebP-картинка (малый размер)</translation>
+    </message>
+    <message>
+        <source>BMP 图片</source>
+        <translation>BMP-картинка</translation>
+    </message>
+    <message>
+        <source>TIFF 图片</source>
+        <translation>TIFF-картинка</translation>
+    </message>
+    <message>
         <source>无法保存到 %1（文件只读或没有写入权限）</source>
         <translation>Не удалось сохранить в %1 (файл доступен только для чтения или нет прав на запись)</translation>
     </message>
@@ -4103,6 +4283,10 @@
     <message>
         <source>无法保存为 JPEG：JPEG 图片最长 65535 像素，这张有 %1 像素。请存成 PNG 或 PDF</source>
         <translation>Не удалось сохранить в JPEG: изображение JPEG может быть не длиннее 65535 пикселей, а это — %1. Сохраните его в PNG или PDF</translation>
+    </message>
+    <message>
+        <source>无法保存为 WebP：WebP 图片最长 16383 像素，这张有 %1 像素。请存成 PNG 或 PDF</source>
+        <translation>Не удалось сохранить в WebP: изображение WebP может быть не длиннее 16383 пикселей, а это — %1. Сохраните его в PNG или PDF</translation>
     </message>
     <message>
         <source>无法保存到 %1</source>
@@ -4196,6 +4380,18 @@
     <message>
         <source>关闭其他</source>
         <translation>Закрыть остальные</translation>
+    </message>
+    <message>
+        <source>隐藏</source>
+        <translation>Скрыть</translation>
+    </message>
+    <message>
+        <source>隐藏其他</source>
+        <translation>Скрыть остальные</translation>
+    </message>
+    <message>
+        <source>显示隐藏的贴图（%1）</source>
+        <translation>Показать скрытые пины (%1)</translation>
     </message>
     <message>
         <source>展开</source>
@@ -4382,32 +4578,12 @@
         <translation>Закрыть все закрепления</translation>
     </message>
     <message>
-        <source>JPEG 图片</source>
-        <translation>JPEG-картинка</translation>
-    </message>
-    <message>
-        <source>BMP 图片</source>
-        <translation>BMP-картинка</translation>
-    </message>
-    <message>
-        <source>TIFF 图片</source>
-        <translation>TIFF-картинка</translation>
-    </message>
-    <message>
         <source>另存为</source>
         <translation>Сохранить как</translation>
     </message>
     <message>
         <source>保存为 PDF</source>
         <translation>Сохранить как PDF</translation>
-    </message>
-    <message>
-        <source>PDF 文档</source>
-        <translation>PDF-документ</translation>
-    </message>
-    <message>
-        <source>PNG 图片</source>
-        <translation>PNG-картинка</translation>
     </message>
     <message>
         <source>编辑</source>
@@ -4880,6 +5056,10 @@
         <translation>Сохранено как PDF</translation>
     </message>
     <message>
+        <source>图片太长，%1 存不下，存成了 PNG。点击打开所在文件夹</source>
+        <translation>Изображение слишком длинное для %1, сохранено в PNG. Нажмите, чтобы открыть папку</translation>
+    </message>
+    <message>
         <source>点击打开所在文件夹</source>
         <translation>Нажмите, чтобы открыть папку</translation>
     </message>
@@ -5030,6 +5210,18 @@
     <message>
         <source>隐藏全部贴图</source>
         <translation>Скрыть все закрепленные</translation>
+    </message>
+    <message>
+        <source>显示隐藏的贴图（%1）</source>
+        <translation>Показать скрытые пины (%1)</translation>
+    </message>
+    <message>
+        <source>贴图已隐藏</source>
+        <translation>Пин скрыт</translation>
+    </message>
+    <message>
+        <source>要找回来：右键点托盘图标，在“截图 › 贴图”里选“显示全部贴图”</source>
+        <translation>Чтобы вернуть его, щёлкните правой кнопкой значок в трее: «Скриншот › Пины › Показать все»</translation>
     </message>
     <message>
         <source>全部置顶</source>

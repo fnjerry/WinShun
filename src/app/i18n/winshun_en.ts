@@ -435,6 +435,10 @@
 <context>
     <name>AiSettings</name>
     <message>
+        <source>最近修改只看这些文件夹</source>
+        <translation>Recently modified: only these folders</translation>
+    </message>
+    <message>
         <source>悬停预览</source>
         <translation>Preview on hover</translation>
     </message>
@@ -1307,8 +1311,12 @@
         <translation>Stay on top when pinned</translation>
     </message>
     <message>
-        <source>一直钉住搜索框</source>
-        <translation>Keep the search box pinned</translation>
+        <source>钉住搜索框</source>
+        <translation>Pin the search box</translation>
+    </message>
+    <message>
+        <source>打开后收起</source>
+        <translation>Close the pinned box after opening something</translation>
     </message>
     <message>
         <source>一直显示</source>
@@ -1443,8 +1451,8 @@
         <translation>Restore the clipboard preview on reopening</translation>
     </message>
     <message>
-        <source>预览链接时读取网页标题</source>
-        <translation>Read the page title when previewing a link</translation>
+        <source>链接显示网页标题</source>
+        <translation>Show page titles for links</translation>
     </message>
     <message>
         <source>剪贴板大小</source>
@@ -4037,6 +4045,10 @@
         <translation>Oldest</translation>
     </message>
     <message>
+        <source>不输入时列出最近打开的，或选定文件夹里最近修改的文件（在 设置 › 结果列表 里选）</source>
+        <translation>With nothing typed: what you opened lately, or the files changed lately in the chosen folders (Settings › Result list)</translation>
+    </message>
+    <message>
         <source>不输入时列出最近打开的，或最近修改的文件</source>
         <translation>With nothing typed: what you opened lately, or the files changed lately</translation>
     </message>
@@ -4224,6 +4236,38 @@
     <message>
         <source>查看剪贴板历史</source>
         <translation>Show clipboard history</translation>
+    </message>
+    <message>
+        <source>明尺</source>
+        <translation>Calip</translation>
+    </message>
+    <message>
+        <source>看三维模型、图纸和电路板</source>
+        <translation>3D models, drawings and PCBs</translation>
+    </message>
+    <message>
+        <source>收到一个 STEP 文件，不装大型 CAD 也能打开看、量尺寸。这是我第一款收费的软件：基础功能免费，Pro 买断一次，Windows 和 Mac 通用。文件只在本机处理，不用注册。</source>
+        <translation>Open and measure a STEP file without a big CAD package. This is my first paid app: the basics are free, and Pro is a one-time purchase for Windows and Mac. Files stay on your computer; no account needed.</translation>
+    </message>
+    <message>
+        <source>免费打开 STEP、STL、DXF 图纸和 KiCad 电路板</source>
+        <translation>Opens STEP, STL, DXF drawings and KiCad boards for free</translation>
+    </message>
+    <message>
+        <source>剖开外壳看内部配合，点一下圆边就量出直径</source>
+        <translation>Section a housing; click a round edge for its diameter</translation>
+    </message>
+    <message>
+        <source>转成 STL 拿去 3D 打印，转成 GLB 发给同事</source>
+        <translation>Convert to STL for 3D printing, or to GLB for a colleague</translation>
+    </message>
+    <message>
+        <source>Pro 能直接打开 SolidWorks 等专有格式，还能导出用料清单</source>
+        <translation>Pro opens SolidWorks files and exports parts lists</translation>
+    </message>
+    <message>
+        <source>免费 + 买断</source>
+        <translation>Free + one-time Pro</translation>
     </message>
 </context>
 <context>
@@ -4629,6 +4673,14 @@
 <context>
     <name>Main</name>
     <message>
+        <source>选定文件夹里最近修改的</source>
+        <translation>Recently modified in the chosen folders</translation>
+    </message>
+    <message>
+        <source>收藏和选定文件夹里最近修改的</source>
+        <translation>Favorites and recently modified in the chosen folders</translation>
+    </message>
+    <message>
         <source>没有找到应用</source>
         <translation>No apps found</translation>
     </message>
@@ -4983,6 +5035,33 @@
     <message>
         <source>去官网看看</source>
         <translation>Visit the website</translation>
+    </message>
+</context>
+<context>
+    <name>NewestFoldersRow</name>
+    <message>
+        <source>最近修改只看这些文件夹</source>
+        <translation>Recently modified: only these folders</translation>
+    </message>
+    <message>
+        <source>最近;最近修改;来源;下载;桌面;微信;企业微信;QQ;接收;收到的文件;文件夹;目录;folder;downloads;Listary</source>
+        <translation>recent;recently modified;source;downloads;desktop;WeChat;WeCom;QQ;received files;folder;directory;Listary</translation>
+    </message>
+    <message>
+        <source>只列这些文件夹（包括子文件夹）里最近修改的文件；全部移除后，恢复为列出所有位置的</source>
+        <translation>Lists only files modified recently in these folders and their subfolders; remove them all to list files from everywhere again</translation>
+    </message>
+    <message>
+        <source>现在列出所有位置最近修改的文件；只想看下载、桌面或微信收到的文件时，在这里选</source>
+        <translation>Files modified recently anywhere are listed now; choose folders here to see only downloads, the desktop or files received in WeChat</translation>
+    </message>
+    <message>
+        <source>选择文件夹…</source>
+        <translation>Choose a folder…</translation>
+    </message>
+    <message>
+        <source>不在索引里，里面的文件列不出来：文件夹不存在、被排除了，或它所在的磁盘没有收录</source>
+        <translation>Not in the index, so its files cannot be listed: the folder is missing, excluded, or on a disk that is not indexed</translation>
     </message>
 </context>
 <context>
@@ -5630,6 +5709,40 @@
     <message>
         <source>文字按内容存成 .txt、.csv（表格）、.json、.html 等，图片存成 .png；文件名取第一行或当前时间，存好后直接改名。</source>
         <translation>Words are saved as .txt, .csv (cells), .json, .html and so on, as they read; pictures as .png. The name comes from the first line or the time, ready to be changed.</translation>
+    </message>
+</context>
+<context>
+    <name>PdfPreview</name>
+    <message>
+        <source>PDF 的页面</source>
+        <translation>PDF pages</translation>
+    </message>
+    <message>
+        <source>第 %1 页</source>
+        <translation>Page %1</translation>
+    </message>
+    <message>
+        <source>这一页显示不了，可能已损坏或内容太复杂</source>
+        <translation>This page cannot be shown: it may be damaged or too complex</translation>
+    </message>
+    <message>
+        <source>正在读取…</source>
+        <translation>Reading…</translation>
+    </message>
+    <message>
+        <source>第 %1 / %2 页</source>
+        <translation>Page %1 of %2</translation>
+    </message>
+</context>
+<context>
+    <name>PdfTextButton</name>
+    <message>
+        <source>只看文字，可以选中和复制</source>
+        <translation>Text only, to select and copy</translation>
+    </message>
+    <message>
+        <source>按原样显示</source>
+        <translation>Show the pages</translation>
     </message>
 </context>
 <context>
@@ -6813,6 +6926,26 @@ Installing first renames it to %2, left beside the plugin; no file is deleted.</
 <context>
     <name>PreviewBody</name>
     <message>
+        <source>返回清单</source>
+        <translation>Back to the list</translation>
+    </message>
+    <message>
+        <source>第 %1 / %2 张</source>
+        <translation>%1 of %2</translation>
+    </message>
+    <message>
+        <source>正在从压缩包里取出图片…</source>
+        <translation>Taking the picture out of the archive…</translation>
+    </message>
+    <message>
+        <source>上一张</source>
+        <translation>Previous picture</translation>
+    </message>
+    <message>
+        <source>下一张</source>
+        <translation>Next picture</translation>
+    </message>
+    <message>
         <source>网上下载的文件，解除锁定后才能按原样显示</source>
         <translation>Downloaded from the internet: unblock it to see it with its formatting</translation>
     </message>
@@ -7100,6 +7233,21 @@ Send suggestions and problems on our website</translation>
     <message>
         <source>添加</source>
         <translation>Add</translation>
+    </message>
+</context>
+<context>
+    <name>ReceivedFolders</name>
+    <message>
+        <source>微信收到的文件</source>
+        <translation>Files received in WeChat</translation>
+    </message>
+    <message>
+        <source>企业微信收到的文件</source>
+        <translation>Files received in WeCom</translation>
+    </message>
+    <message>
+        <source>QQ 收到的文件</source>
+        <translation>Files received in QQ</translation>
     </message>
 </context>
 <context>
@@ -7781,6 +7929,21 @@ Double-click grip: expand/collapse search panel</translation>
     <message>
         <source>允许</source>
         <translation>Allow</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsNoResults</name>
+    <message>
+        <source>没有找到“%1”相关的设置</source>
+        <translation>No settings found for “%1”</translation>
+    </message>
+    <message>
+        <source>要找的可能是 Windows 的设置：</source>
+        <translation>Perhaps you mean a setting of Windows:</translation>
+    </message>
+    <message>
+        <source>换个说法、少输几个字，或者用拼音首字母试试，例如 jtb 找“剪贴板”</source>
+        <translation>Try other words, or fewer of them</translation>
     </message>
 </context>
 <context>
@@ -8541,18 +8704,6 @@ Double-click grip: expand/collapse search panel</translation>
         </translation>
     </message>
     <message>
-        <source>没有找到“%1”相关的设置</source>
-        <translation>No settings found for “%1”</translation>
-    </message>
-    <message>
-        <source>要找的可能是 Windows 的设置：</source>
-        <translation>Perhaps you mean a setting of Windows:</translation>
-    </message>
-    <message>
-        <source>换个说法、少输几个字，或者用拼音首字母试试，例如 jtb 找“剪贴板”</source>
-        <translation>Try other words, or fewer of them</translation>
-    </message>
-    <message>
         <source>游戏;蹲下;误触;game</source>
         <translation>games;gaming;crouch;by accident</translation>
     </message>
@@ -8945,6 +9096,10 @@ Double-click grip: expand/collapse search panel</translation>
         <translation>Win+S;Windows Search;screenshot;Win+Shift+S</translation>
     </message>
     <message>
+        <source>截图用着 Win+Shift+S，Win+S 由 Win顺 转给 Windows 搜索。还给 Windows 时资源管理器会重启</source>
+        <translation>Screenshots use Win+Shift+S, and WinShun passes Win+S on to Windows search. Giving them back restarts File Explorer</translation>
+    </message>
+    <message>
         <source>资源管理器重启后，Win+S 和 Win+Shift+S 回到 Windows 自带的</source>
         <translation>Once File Explorer restarts, Win+S and Win+Shift+S are Windows’ own again</translation>
     </message>
@@ -9257,16 +9412,20 @@ Double-click grip: expand/collapse search panel</translation>
         <translation>Ctrl+G goes to the file manager’s folder</translation>
     </message>
     <message>
-        <source>跳转;转到;对话框;另存为;打开文件;资源管理器;Total Commander;Directory Opus;jump</source>
-        <translation>jump;go to;dialog;save as;open file;explorer;Total Commander;Directory Opus</translation>
+        <source>跳转;转到;对话框;另存为;打开文件;资源管理器;Total Commander;Directory Opus;XYplorer;Pulse;OneCommander;Arke;Tessoa;Rustyfiles;jump</source>
+        <translation>jump;go to;dialog;save as;open file;explorer;Total Commander;Directory Opus;XYplorer;Pulse;OneCommander;Arke;Tessoa;Rustyfiles</translation>
+    </message>
+    <message>
+        <source>支持资源管理器、Total Commander、Directory Opus、XYplorer、Pulse、OneCommander、Arke（0.11 及以上）、Tessoa（0.22 及以上）和 Rustyfiles；开着多个窗口或标签时，连续按 Ctrl+G 依次切换</source>
+        <translation>Works with File Explorer, Total Commander, Directory Opus, XYplorer, Pulse, OneCommander, Arke (0.11+), Tessoa (0.22+) and Rustyfiles; press Ctrl+G again to step through other open windows or tabs</translation>
     </message>
     <message>
         <source>对话框自动转到文件管理器的文件夹</source>
         <translation>File dialogs go to the file manager’s folder by themselves</translation>
     </message>
     <message>
-        <source>自动跳转;跟随;对话框;另存为;资源管理器</source>
-        <translation>auto jump;follow;dialog;save as;explorer</translation>
+        <source>自动跳转;跟随;对话框;另存为;资源管理器;Total Commander;Directory Opus;XYplorer;Pulse;OneCommander;Arke;Tessoa;Rustyfiles</source>
+        <translation>auto jump;follow;dialog;save as;explorer;Total Commander;Directory Opus;XYplorer;Pulse;OneCommander;Arke;Tessoa;Rustyfiles</translation>
     </message>
     <message>
         <source>什么时候转</source>
@@ -9761,6 +9920,10 @@ Double-click grip: expand/collapse search panel</translation>
         <translation>Square corners on windows, menus, buttons and input fields, like Windows 10</translation>
     </message>
     <message>
+        <source>只影响按钮、输入框和卡片；Windows 10 上窗口和菜单外框固定为直角</source>
+        <translation>Applies to buttons, input fields and cards; window and menu frames stay square on Windows 10</translation>
+    </message>
+    <message>
         <source>圆角;直角;方角;尖角;Win10;Windows 10;win10风格;经典;corner;rounded;square</source>
         <translation>corners;rounded;square;sharp;Win10;Windows 10;Windows 10 style;classic</translation>
     </message>
@@ -10177,8 +10340,8 @@ Double-click grip: expand/collapse search panel</translation>
         <translation>input method;IME;English;letters;Chinese;pinyin;initials</translation>
     </message>
     <message>
-        <source>中文输入法在搜索框里先用英文，直接打字母和拼音首字母；在框里切回中文照常可用，关掉后恢复原样</source>
-        <translation>A Chinese input method starts in English in the search box, so letters and pinyin initials go straight in; switching back to Chinese in the box still works, and it is put back on closing</translation>
+        <source>中文输入法在搜索框里先用英文，直接打字母和拼音首字母；在框里切回中文照常可用，关掉后恢复原样；个别输入法不认这个切换，中文状态下直接打拼音字母也能搜</source>
+        <translation>A Chinese input method starts in English in the search box, so letters and pinyin initials go straight in; switching back to Chinese in the box still works, and it is put back on closing; a few input methods ignore the switch, and pinyin typed in Chinese mode is searched too</translation>
     </message>
     <message>
         <source>扩展;脚本;PowerShell;Python;内置功能;模块;网页搜索;搜索引擎;网址;web;plugin;extension;module</source>
@@ -10665,12 +10828,36 @@ Double-click grip: expand/collapse search panel</translation>
         <translation>Syncs favorites, settings such as shortcuts and appearance, and the plugins' options. Not synced: the drives and folders searched, the proxy, the interface size, clipboard history, which plugins are installed and on, and the screenshot plugin's own settings. Before another computer's changes are merged in, this computer's settings are saved to backups in the data folder.</translation>
     </message>
     <message>
-        <source>同步;多台电脑;公司电脑;家里;换电脑;云;sync</source>
-        <translation>sync;computers;office;home;new PC;cloud</translation>
+        <source>云备份（WebDAV / GitHub）</source>
+        <translation>Cloud Backup (WebDAV / GitHub)</translation>
     </message>
     <message>
-        <source>几台电脑的收藏和设置保持一致，改一台，另一台几分钟内跟着变</source>
-        <translation>Keeps favorites and settings the same on your computers: change one, and the others follow within minutes</translation>
+        <source>云备份;WebDAV;坚果云;Nextcloud;NAS;alist;GitHub;云端;备份;同步;cloud;backup;sync</source>
+        <translation>cloud backup;WebDAV;Nutstore;Nextcloud;NAS;alist;GitHub;cloud;backup;sync</translation>
+    </message>
+    <message>
+        <source>安装官方“云备份”插件，可将设置和收藏自动备份并同步到 WebDAV（坚果云、NAS 等）或 GitHub 私有仓库</source>
+        <translation>Install the official Cloud Backup plugin to automatically back up and sync settings and favorites to WebDAV (Nextcloud, NAS, etc.) or a private GitHub repository</translation>
+    </message>
+    <message>
+        <source>“云备份”插件未开启：在插件卡片上打开并填好 WebDAV 或 GitHub 私有仓库地址即可使用</source>
+        <translation>The Cloud Backup plugin is off: enable it on its plugin card and enter a WebDAV folder or private GitHub repository</translation>
+    </message>
+    <message>
+        <source>已配置 WebDAV / GitHub：在“云备份”插件卡片上可查看状态、立即备份或修改地址</source>
+        <translation>WebDAV / GitHub is configured: open the Cloud Backup card to view status, back up now or change the address</translation>
+    </message>
+    <message>
+        <source>已安装“云备份”插件：填上 WebDAV（坚果云、NAS 等）或 GitHub 私有仓库地址即可使用</source>
+        <translation>Cloud Backup is installed: enter a WebDAV folder or private GitHub repository on its card to start</translation>
+    </message>
+    <message>
+        <source>同步;多台电脑;公司电脑;家里;换电脑;云;WebDAV;GitHub;坚果云;云备份;sync;cloud</source>
+        <translation>sync;computers;office;home;new PC;cloud;WebDAV;GitHub;Nutstore;cloud backup</translation>
+    </message>
+    <message>
+        <source>几台电脑的收藏和设置保持一致，改一台，另一台几分钟内跟着变；可用同步盘文件夹，或通过上方“云备份”插件走 WebDAV / GitHub</source>
+        <translation>Keeps favorites and settings the same across your computers within minutes, using a synced folder or WebDAV / GitHub via the Cloud Backup plugin above</translation>
     </message>
     <message>
         <source>没有同步成功：%1</source>
@@ -11940,8 +12127,28 @@ Double-click grip: expand/collapse search panel</translation>
         <translation>When it opens again it stops on the row you last selected and the list scrolls there; off: it starts at the first row. Has no effect while “Clear the search each time it opens” is on</translation>
     </message>
     <message>
-        <source>一直钉住搜索框</source>
-        <translation>Keep the search box pinned</translation>
+        <source>钉住搜索框</source>
+        <translation>Pin the search box</translation>
+    </message>
+    <message>
+        <source>不钉住</source>
+        <translation>Not pinned</translation>
+    </message>
+    <message>
+        <source>一直钉住</source>
+        <translation>Always pinned</translation>
+    </message>
+    <message>
+        <source>打开后收起</source>
+        <translation>Closes after opening</translation>
+    </message>
+    <message>
+        <source>点别的窗口或打开结果后自动收起；这一次想留住它，按 Ctrl+T</source>
+        <translation>It closes when you click another window or open a result; press Ctrl+T to keep it this once</translation>
+    </message>
+    <message>
+        <source>点别的窗口不收起，从它打开了东西才收起，按 Esc 也能关。想先看看别的窗口再选、选好就不用它了，选这个</source>
+        <translation>It stays when you click another window and closes once you open something from it, or on Esc. For looking at other windows before you pick, and being done with it once you have</translation>
     </message>
     <message>
         <source>钉住;一直;保持;不消失;不收起;不关闭;连续打开;Ctrl+T;pin;keep open;stay open</source>
@@ -12807,16 +13014,16 @@ Double-click grip: expand/collapse search panel</translation>
         <translation>Close the clipboard with the preview open, and the preview comes back with it next time</translation>
     </message>
     <message>
-        <source>预览链接时读取网页标题</source>
-        <translation>Read the page title when previewing a link</translation>
+        <source>链接显示网页标题</source>
+        <translation>Show page titles for links</translation>
     </message>
     <message>
         <source>链接;网址;网页;标题;摘要;简介;联网;预览;link;url;title;summary</source>
         <translation>link;url;address;web page;title;summary;description;network;preview</translation>
     </message>
     <message>
-        <source>看链接的预览时访问这个网址，显示网页的标题和简介，之后列表里也按标题显示</source>
-        <translation>Previewing a link visits its address and shows the page&apos;s title and description; the list then shows the title too</translation>
+        <source>列表里显示网页标题和网址；看预览时访问这个网址，读出标题和简介</source>
+        <translation>The list shows the page&apos;s title and address; previewing a link visits it to read its title and description</translation>
     </message>
     <message>
         <source>不访问链接的网址，列表和预览只显示网址</source>
@@ -13435,8 +13642,8 @@ Double-click grip: expand/collapse search panel</translation>
         <translation>At most once a day, it sends only a one-way hash of the computer ID (it cannot be reversed), the version and the Windows version.</translation>
     </message>
     <message>
-        <source>选同步盘里的文件夹（OneDrive、坚果云，或用 alist、RaiDrive 挂载的 WebDAV 盘），备份就跟着同步到云上。</source>
-        <translation>Pick a folder that syncs (OneDrive, Nutstore, or a WebDAV drive mounted with alist or RaiDrive) and the backups go to the cloud too.</translation>
+        <source>选同步盘里的文件夹（OneDrive、坚果云等），备份会跟着同步到云上；要直连 WebDAV 或 GitHub 私有仓库，请用下方的“云备份”插件。</source>
+        <translation>Pick a folder in a synced drive (OneDrive, Nutstore, etc.) so backups sync to the cloud; for direct WebDAV or a private GitHub repository, use the Cloud Backup plugin below.</translation>
     </message>
     <message>
         <source>双击;连按;呼出;剪切板;自定义;double tap;double ctrl;double alt;double shift;caps lock</source>
@@ -14510,6 +14717,10 @@ Double-click grip: expand/collapse search panel</translation>
 <context>
     <name>VideoPreview</name>
     <message>
+        <source>播放不了这个音频：这台电脑没有它的解码器，或者文件已损坏</source>
+        <translation>Cannot play this sound: this PC has no decoder for it, or the file is damaged</translation>
+    </message>
+    <message>
         <source>播放不了这个视频：这台电脑没有它的解码器，或者文件已损坏</source>
         <translation>Cannot play this video: this PC has no decoder for it, or the file is damaged</translation>
     </message>
@@ -15307,6 +15518,14 @@ Double-click grip: expand/collapse search panel</translation>
     <message>
         <source>更新前它以管理员身份运行，现在是普通权限。点这里以管理员身份重新启动，Windows 会请你确认一次。</source>
         <translation>It ran as administrator before the update and now runs with normal rights. Click here to restart it as administrator; Windows will ask you to confirm once.</translation>
+    </message>
+    <message>
+        <source>开机自启没有开启</source>
+        <translation>Start with Windows could not be turned on</translation>
+    </message>
+    <message>
+        <source>Windows 或安全软件拦下了启动项设置。请检查安全软件的启动项防护；如仍无法开启，可在 设置 › 常规 › 诊断日志 导出 WinShun-diagnostics.zip 发给开发者。</source>
+        <translation>Windows or security software blocked the startup entry. Check your security software&apos;s startup protection; if it still will not turn on, export WinShun-diagnostics.zip from Settings › General › Diagnostics log and send it to the developer.</translation>
     </message>
     <message>
         <source>开机自启没有关闭</source>
@@ -16281,6 +16500,26 @@ Double-click grip: expand/collapse search panel</translation>
     <message>
         <source>合并保存为一个文件…</source>
         <translation>Save all in one file…</translation>
+    </message>
+    <message>
+        <source>用 %1 比较</source>
+        <translation>Compare in %1</translation>
+    </message>
+    <message>
+        <source>1 先复制的</source>
+        <translation>1 copied first</translation>
+    </message>
+    <message>
+        <source>2 后复制的</source>
+        <translation>2 copied later</translation>
+    </message>
+    <message>
+        <source>没能写入临时文件，无法比较，请检查磁盘空间</source>
+        <translation>The temporary files could not be written, so there is nothing to compare; check the disk space</translation>
+    </message>
+    <message>
+        <source>%1 没能启动（错误 %2），请确认它能正常打开</source>
+        <translation>%1 did not start (error %2); check that it opens on its own</translation>
     </message>
     <message>
         <source>保存到哪个文件夹</source>
@@ -18136,6 +18375,38 @@ Run it with normal rights to preview this file</translation>
         <translation>Date modified</translation>
     </message>
     <message>
+        <source>这张图片显示不了：这台电脑读不了它的格式，或者它已经损坏</source>
+        <translation>This picture cannot be shown: this PC does not read its format, or it is damaged</translation>
+    </message>
+    <message>
+        <source>这张图片加了密码，解压时输入密码才能看</source>
+        <translation>This picture is behind a password: extract it with the password to see it</translation>
+    </message>
+    <message>
+        <source>这张图片太大（超过 64 MB），解压出来再看</source>
+        <translation>This picture is too large (over 64 MB): extract it to see it</translation>
+    </message>
+    <message>
+        <source>没能从压缩包里取出这张图片：压缩包可能改动过或已损坏</source>
+        <translation>Could not take this picture out of the archive: it may have changed or be damaged</translation>
+    </message>
+    <message>
+        <source>这会儿取不出这张图片：读压缩包的后台程序没能启动，稍后再点一次</source>
+        <translation>This picture cannot be taken out just now: the background reader for archives did not start. Try again in a moment</translation>
+    </message>
+    <message>
+        <source>标题</source>
+        <translation>Title</translation>
+    </message>
+    <message>
+        <source>艺术家</source>
+        <translation>Artist</translation>
+    </message>
+    <message>
+        <source>专辑</source>
+        <translation>Album</translation>
+    </message>
+    <message>
         <source>创建时间</source>
         <translation>Date created</translation>
     </message>
@@ -18204,6 +18475,45 @@ Run it with normal rights to preview this file</translation>
     <message>
         <source>里面的文件</source>
         <translation>Inside</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n 页</source>
+        <translation>
+            <numerusform>%n page</numerusform>
+            <numerusform>%n pages</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>这份 PDF 太大（超过 64 MB），没有读取里面的文字</source>
+        <translation>This PDF is too large (over 64 MB) for its text to be read</translation>
+    </message>
+    <message>
+        <source>这份 PDF 里没有可以复制的文字，多半是扫描的图片</source>
+        <translation>There is no text to copy in this PDF: most likely it is a scan</translation>
+    </message>
+    <message>
+        <source>没能读出这份 PDF 里的文字</source>
+        <translation>The text of this PDF could not be read</translation>
+    </message>
+    <message>
+        <source>预览</source>
+        <translation>Preview</translation>
+    </message>
+    <message>
+        <source>读取 PDF 的后台程序没能启动，稍后再试；一直这样，请重启 Win顺</source>
+        <translation>The background program that reads PDFs did not start. Try again in a moment; if it keeps happening, restart WinShun</translation>
+    </message>
+    <message>
+        <source>加了密码，要用 PDF 阅读器打开并输入密码才能看</source>
+        <translation>Password-protected: open it in a PDF reader and enter the password</translation>
+    </message>
+    <message>
+        <source>没能读出来：文件可能正被别的程序占用，或者内容太复杂</source>
+        <translation>It could not be read: another program may be using it, or it is too complex</translation>
+    </message>
+    <message>
+        <source>读不出来：文件已损坏，或者不是真正的 PDF</source>
+        <translation>It cannot be read: the file is damaged, or not really a PDF</translation>
     </message>
     <message>
         <source>%1，%2</source>
@@ -21001,6 +21311,22 @@ Run it with normal rights to preview this file</translation>
         <translation>Shut down, restart, sleep</translation>
     </message>
     <message>
+        <source>算出选中的算式</source>
+        <translation>Answer the selected sum</translation>
+    </message>
+    <message>
+        <source>设一个快捷键：在任何程序里选中算式按一下，结果就写在算式后面</source>
+        <translation>Set a shortcut: select a sum in any program and press it, and the result is written after it</translation>
+    </message>
+    <message>
+        <source>替换你在其他程序里选中的文字</source>
+        <translation>Replace the text you have selected in other programs</translation>
+    </message>
+    <message>
+        <source>由 Win顺 粘贴过去，剪贴板里原来的内容会放回</source>
+        <translation>WinShun pastes it, and puts back what was on the clipboard</translation>
+    </message>
+    <message>
         <source>读取你在其他程序里选中的文字</source>
         <translation>Read the words you select in other programs</translation>
     </message>
@@ -21779,6 +22105,10 @@ Run it with normal rights to preview this file</translation>
 </context>
 <context>
     <name>ws::SettingsEditor</name>
+    <message>
+        <source>选择文件夹，“最近修改”只列里面的文件</source>
+        <translation>Choose a folder; Recently modified will list only files in it</translation>
+    </message>
     <message>
         <source>没能复制命令，请重试</source>
         <translation>Couldn’t copy the command. Try again.</translation>

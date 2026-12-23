@@ -2,6 +2,7 @@
 
 #include "CaptureOcr.h"
 #include "DiagnosticLog.h"
+#include "FileNameTemplate.h"
 #include "Geometry.h"
 #include "PictureWrite.h"
 #include "QrCode.h"
@@ -1889,9 +1890,9 @@ void Capture::finish(CaptureSession::Action action, int screen, const QRect& rec
                 disabled.push_back(hwnd);
             }
         }
-        const SaveFormat format = action == CaptureSession::Action::SavePdf ? SaveFormat::Pdf : SaveFormat::Png;
-        const QString nameFormat = m_callbacks.saveNameFormat ? m_callbacks.saveNameFormat() : QString();
-        savePath = chooseScreenshotSavePath(selected->window, format, {}, nameFormat, rect.size(), m_sourceApp);
+        const SavePrefs prefs = m_callbacks.savePrefs ? m_callbacks.savePrefs() : SavePrefs();
+        const SaveFormat format = action == CaptureSession::Action::SavePdf ? SaveFormat::Pdf : prefs.format;
+        savePath = chooseScreenshotSavePath(selected->window, format, {}, prefs.nameFormat, rect.size(), m_sourceApp);
         for (HWND hwnd : disabled)
             if (::IsWindow(hwnd))
                 ::EnableWindow(hwnd, TRUE);
@@ -2421,7 +2422,7 @@ void Capture::hideAll()
     if (m_callbacks.ended)
         m_callbacks.ended();
     if (std::exchange(m_delayAfter, false))
-        startDelayed(); // D in the overlay: the wait begins now it is gone
+        startDelayed(); // Ctrl+Shift+D in the overlay: the wait begins now it is gone
     if (const auto region = std::exchange(m_recordRegion, std::nullopt))
         recorder().prepare(region->rect, region->monitor, region->dpr);
     if (const std::optional<LongRegion> region = std::exchange(m_longRegion, std::nullopt)) {
@@ -2438,6 +2439,7 @@ Recorder& Capture::recorder()
         if (!hooks.graphicsReleased)
             hooks.graphicsReleased = m_callbacks.graphicsReleased;
         m_recorder = std::make_unique<Recorder>(m_engine, std::move(hooks), this);
+        m_recorder->setLineWeight(m_session.lineWeight());
     }
     return *m_recorder;
 }
@@ -2458,8 +2460,7 @@ LongCapture& Capture::longCapture()
                     if (!error.isEmpty() && m_callbacks.longCapture)
                         m_callbacks.longCapture(picture);
                 },
-                m_callbacks.saveFolder ? m_callbacks.saveFolder() : QString(), {},
-                m_callbacks.saveNameFormat ? m_callbacks.saveNameFormat() : QString(), sourceApp);
+                m_callbacks.savePrefs ? m_callbacks.savePrefs() : SavePrefs(), {}, sourceApp);
         };
         hooks.done = [this, write](const QImage& picture, LongCapture::Output output, QPoint origin) {
             switch (output) {
@@ -2478,8 +2479,8 @@ LongCapture& Capture::longCapture()
                 // Asked once the run has let go of everything (ended()): the
                 // picker waits in an event loop of its own.
                 QMetaObject::invokeMethod(this, [this, write, picture, sourceApp = m_sourceApp] {
-                    const QString nameFormat = m_callbacks.saveNameFormat ? m_callbacks.saveNameFormat() : QString();
-                    const QString path = chooseScreenshotSavePath(nullptr, SaveFormat::Png, {}, nameFormat, picture.size(), sourceApp);
+                    const SavePrefs prefs = m_callbacks.savePrefs ? m_callbacks.savePrefs() : SavePrefs();
+                    const QString path = chooseScreenshotSavePath(nullptr, prefs.format, {}, prefs.nameFormat, picture.size(), sourceApp);
                     if (path.isEmpty()) {
                         // Kept in the editing window, where every other way out is.
                         qInfo() << "Long screenshot: save as cancelled, opened for editing";
@@ -2513,8 +2514,18 @@ LongCapture& Capture::longCapture()
         m_long = std::make_unique<LongCapture>(m_engine, std::move(hooks));
         m_long->setKeys(m_keys);
         m_long->setSaveDirect(m_session.saveDirect());
+        m_long->setLineWeight(m_session.lineWeight());
     }
     return *m_long;
+}
+
+void Capture::setLineWeight(LineWeight weight)
+{
+    m_session.setLineWeight(weight);
+    if (m_long)
+        m_long->setLineWeight(weight);
+    if (m_recorder)
+        m_recorder->setLineWeight(weight);
 }
 
 void Capture::setSaveDirect(bool on)
@@ -2691,27 +2702,8 @@ void Capture::cancelCountdown()
 
 void Capture::save(const QImage& image, const QString& path, std::shared_ptr<const HdrPixels> hdr)
 {
-    saveImage(m_saver, this, image, path, m_callbacks.saved, m_callbacks.saveFolder ? m_callbacks.saveFolder() : QString(),
-        std::move(hdr), m_callbacks.saveNameFormat ? m_callbacks.saveNameFormat() : QString(), m_sourceApp);
-}
-
-QString choosePictureSavePath(HWND owner, const QString& title, SaveFormat defaultFormat, const QString& suggestedBaseName,
-    const QString& nameFormat, QSize imageSize, const QString& sourceApp)
-{
-    const std::vector<shell::SaveFileFilter> filters {
-        {Capture::tr("PNG 图片"), u"*.png"_s, u"png"_s},
-        {Capture::tr("PDF 文档"), u"*.pdf"_s, u"pdf"_s},
-        {Capture::tr("JPEG 图片"), u"*.jpg;*.jpeg"_s, u"jpg"_s},
-        {Capture::tr("BMP 图片"), u"*.bmp"_s, u"bmp"_s},
-        {Capture::tr("TIFF 图片"), u"*.tif;*.tiff"_s, u"tiff"_s},
-    };
-    const int index = static_cast<int>(defaultFormat);
-    const int clamped = std::clamp(index, 0, static_cast<int>(filters.size()) - 1);
-    const QString base = suggestedBaseName.isEmpty()
-        ? QFileInfo(screenshotFileName(QDateTime::currentDateTime(), {}, nameFormat, imageSize, sourceApp)).completeBaseName()
-        : suggestedBaseName;
-    const QString fileName = base + u'.' + filters[static_cast<std::size_t>(clamped)].extension;
-    return shell::pickSaveFile(owner, title, fileName, filters, clamped);
+    saveImage(m_saver, this, image, path, m_callbacks.saved, m_callbacks.savePrefs ? m_callbacks.savePrefs() : SavePrefs(),
+        std::move(hdr), m_sourceApp);
 }
 
 QString chooseScreenshotSavePath(QQuickWindow* owner, SaveFormat defaultFormat, const QString& suggestedBaseName,
@@ -2723,12 +2715,15 @@ QString chooseScreenshotSavePath(QQuickWindow* owner, SaveFormat defaultFormat, 
 }
 
 void saveImage(std::jthread& thread, QObject* context, const QImage& image, const QString& path,
-    std::function<void(const QString& path, const QString& error)> done, const QString& preferredFolder,
-    std::shared_ptr<const HdrPixels> hdr, const QString& nameFormat, const QString& sourceApp)
+    std::function<void(const QString& path, const QString& error)> done, const SavePrefs& prefs,
+    std::shared_ptr<const HdrPixels> hdr, const QString& sourceApp)
 {
     if (thread.joinable())
         thread.join(); // the last one, done by now
-    const QString folder = path.isEmpty() ? (preferredFolder.isEmpty() ? screenshotsFolder() : preferredFolder) : QString();
+    const QString folder = path.isEmpty() ? (prefs.folder.isEmpty() ? screenshotsFolder() : prefs.folder) : QString();
+    const SaveFormat format = fittingFormat(prefs.format, image.size());
+    if (path.isEmpty() && format != prefs.format)
+        qInfo() << "Screenshot: too long for the chosen format, saved as PNG:" << image.size();
     // The HDR file's name: the picture's, .jxr.
     const auto hdrPath = [](const QString& picture) {
         const QFileInfo info(picture);
@@ -2736,7 +2731,7 @@ void saveImage(std::jthread& thread, QObject* context, const QImage& image, cons
     };
     // Encoding a whole screen takes a moment: not on the GUI thread.
     thread = std::jthread([context, done = std::move(done), image, folder, chosen = path, hdr = std::move(hdr),
-                              nameFormat, sourceApp, hdrPath] {
+                              nameFormat = prefs.nameFormat, format, sourceApp, hdrPath] {
         QString path = chosen;
         QString error;
         try {
@@ -2756,11 +2751,12 @@ void saveImage(std::jthread& thread, QObject* context, const QImage& image, cons
                     error = Capture::tr("无法创建文件夹 %1").arg(QDir::toNativeSeparators(folder));
                 } else {
                     // A name neither file has yet.
-                    path = QDir::toNativeSeparators(dir.filePath(screenshotFileName(QDateTime::currentDateTime(),
+                    path = QDir::toNativeSeparators(dir.filePath(uniqueScreenshotFileName(nameFormat,
+                        {QDateTime::currentDateTime(), image.size(), sourceApp},
                         [&](const QString& name) {
                             return QFileInfo::exists(dir.filePath(name)) || (hdr && QFileInfo::exists(hdrPath(dir.filePath(name))));
                         },
-                        nameFormat, image.size(), sourceApp)));
+                        fileExtension(format))));
                     error = writeImageFile(image, path);
                 }
             }

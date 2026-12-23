@@ -468,13 +468,11 @@ bool previewCommandIcons(QQuickWindow* window, SettingsEditor* editor, Favorites
     return saved;
 }
 
-// ---- --preview-settings --lazy-pages ------------------------------------------------------
+// ---- The pages ----------------------------------------------------------------------------
 // The settings window makes a page when first needed (SettingsWindow.loadPage,
 // PageSlot): with the window only the page on show; a way in from elsewhere only
-// its own; a word typed all of them (the search needs every row); the search box
-// taking the keyboard the rest one at a time (fillInBackground, fillTimer).
-// After the first frame the others one at a time too (refreshAfterOpen): a
-// press in the list finds its page made.
+// its own; the search those with the results in view (lookUp). The previews
+// keep every page once made (pagesKept).
 
 // The ids of SettingsWindow.pageSlots' PageSlots, in the order of the pages (the
 // page's index in `pages` is its place here); the last, 运行状况's, is not counted.
@@ -568,6 +566,7 @@ bool previewPageMemory(QQuickWindow* window, const QStringList& args, const QDir
     };
     const auto pageOf = [&](int index) { return named(window, kSlotIds[index])->property("item").value<QObject*>(); };
 
+    window->setProperty("pagesKept", pageCount + 1); // none put away until the end
     row(u"window, page 0"_s, pageOf(0));
     { // What the window is made of besides its pages: each part's objects, the largest first.
         QList<std::pair<int, QString>> parts;
@@ -654,6 +653,7 @@ bool previewPageMemory(QQuickWindow* window, const QStringList& args, const QDir
                 .arg(byType.size()).arg(byFile.size()));
     }
     // Left for half a minute (leftPages), all but the one on show go: what stays.
+    window->setProperty("pagesKept", 3);
     window->setProperty("leftPagesMs", 50);
     QMetaObject::invokeMethod(window, "showPage", Q_ARG(QVariant, 0), Q_ARG(QVariant, 0));
     settle(window);
@@ -989,6 +989,8 @@ int runSettings(const QStringList& args)
     if (args.contains(u"--preferred-folders"_s)) { // 优先显示的文件夹 filled in: one too long for its line, one not in the index
         settings.preferredFolders = {u"D:\\Work\\客户资料"_s, u"%USERPROFILE%\\Documents\\2026 年度合同与补充协议\\华东区\\已签署\\扫描件与归档副本"_s,
             u"E:\\旧项目"_s};
+        settings.startList = u"modified"_s; // 最近修改's folders too, one of those offered chosen
+        settings.newestFolders = {u"D:\\Work\\客户资料"_s, u"C:\\Users\\me\\Documents\\WXWork\\1688850000000000\\Cache\\File"_s};
     }
     if (args.contains(u"--share-excluded"_s)) { // a share in a folder of 排除目录: its card says so
         settings.shares.append({u"\\\\nas\\video"_s, {}});
@@ -1121,8 +1123,13 @@ int runSettings(const QStringList& args)
     editor->setMonitor(HealthMonitor::demo(editor, args.contains(u"--health-idle"_s), memoryLoad, held));
     editor->setHistoryCount(128);
     editor->setClipboardCount(args.contains(u"--clipboard-disabled"_s) ? -1 : 57);
+    if (!settings.newestFolders.isEmpty()) {
+        const QString documents = u"C:\\Users\\me\\Documents\\"_s;
+        editor->setReceivedFolders({{u"微信收到的文件"_s, {documents + u"xwechat_files\\wxid_1\\msg\\file"_s}},
+            {u"企业微信收到的文件"_s, {documents + u"WXWork\\1688850000000000\\Cache\\File"_s}}});
+    }
     if (!settings.preferredFolders.isEmpty())
-        editor->setIdlePreferredFolders({settings.preferredFolders.last()});
+        editor->setIdleFolders({settings.preferredFolders.last()}, {});
     { // 打开时显示's list, as Clipboard::openTabChoices gives it with two groups of the user's
         QVariantList tabs;
         for (const auto& [value, text] : std::initializer_list<std::pair<QString, QString>> {{u"all"_s, u"全部"_s},
@@ -1206,6 +1213,7 @@ int runSettings(const QStringList& args)
     // The pages made as users have them, a piece at a time in the background (PageSlot.prefetch): one
     // made at once can look right where that one does not (GitHub #750).
     engine.setIncubationController(window->incubationController());
+    window->setProperty("pagesKept", kSettingsPages + 2); // more than there are: all stay as they were made
     QMetaObject::invokeMethod(window, "fillInBackground");
     QElapsedTimer filling;
     filling.start();

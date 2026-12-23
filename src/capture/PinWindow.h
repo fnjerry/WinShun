@@ -40,7 +40,8 @@ enum class PinInput { Press, Release, Key };
 // than 90% of it is shown fitted: its own pixels are kept, so zooming in
 // shows detail rather than the blur of a stored fit. Around it a border of one
 // logical pixel (neutral grey, the accent while it has the focus) and a soft
-// shadow drawn into the DIB (DWM draws none round a layered window). On a
+// shadow, a light glow in it for dark backgrounds, drawn into the DIB (DWM
+// draws none round a layered window). On a
 // monitor at another scale the picture keeps its physical size; only the
 // border and shadow follow the DPI (WM_DPICHANGED, per-monitor v2, the
 // suggested rectangle ignored). Without them (setFramed) the window is the
@@ -144,6 +145,7 @@ public:
     // The picture for what reads or edits it: a see-through one on a page (pinOnPage).
     QImage readableImage() const;
     QRect pictureRect() const; // physical, virtual desktop, as shown (the tile's while collapsed)
+    void moveTo(QPoint origin); // the picture's top left, window follows
     QSize imageSize() const { return fullSize(); } // the picture's own pixels, whatever the zoom or form
     // Where the full picture sits (or sat before collapsing), physical virtual desktop.
     QPoint fullOrigin() const { return m_form == PinForm::Full ? m_origin : m_savedOrigin; }
@@ -213,8 +215,11 @@ public:
     // Out of sight because another pin group is active (#451); independent of setShown and setAllHidden.
     bool groupHidden() const { return m_groupHidden; }
     void setGroupHidden(bool hidden);
+    // Out of sight by itself (隐藏, 隐藏其他, GitHub #806), until PinManager::showPutAway.
+    bool putAway() const { return m_putAway; }
+    void setPutAway(bool away);
     void restyle(); // PinManager::restyle
-    bool visibleNow() const { return m_shown && !m_allHidden && !m_groupHidden; }
+    bool visibleNow() const { return m_shown && !m_allHidden && !m_groupHidden && !m_putAway; }
 
     void setTopmost(bool on);
     // 边框和阴影: the border and the shadow round the picture in full, or the
@@ -308,7 +313,6 @@ private:
     void releasePixels();
     void applyClickThrough(); // WS_EX_TRANSPARENT = click-through and not reachable
     void applyVisibility();
-    void moveTo(QPoint origin); // the picture's top left, window follows
     void settleEdgeTab(); // a dragged tab let go of: clear of the other pins' tabs
     void updateFrame(); // m_frame for the DPI, the form and m_framed
     QSize fullSize() const;
@@ -377,6 +381,7 @@ private:
     bool m_shown = true;
     bool m_allHidden = false;
     bool m_groupHidden = false;
+    bool m_putAway = false;
     QByteArray m_project;
     QImage m_other; // the side not shown (the original under its translation, or the other way round); null: none
     QString m_translatedWords;

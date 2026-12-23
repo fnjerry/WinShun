@@ -1239,6 +1239,7 @@ private slots:
     {
         QCOMPARE(permissionName(Permission::SelectionRead), u"selection:read"_s);
         QCOMPARE(permissionFromName(u"selection:read"), std::optional(Permission::SelectionRead));
+        QCOMPARE(permissionFromName(u"selection:write"), std::optional(Permission::SelectionWrite));
         QString error;
         const auto m = Manifest::parse(R"({"manifest":1,"id":"a.b","name":"X","version":"1","minWinShun":"0.41.0",
             "permissions":["ui","selection:read"],"runtime":{"mode":"resident","program":"bin\\tool.exe"},"commands":[{"id":"c"}]})", &error);
@@ -1811,6 +1812,12 @@ private slots:
         QCOMPARE(back.value(u"open"_s).toObject().value(u"path"_s).toString(), u"C:\\x.txt"_s);
         QCOMPARE(back.value(u"subtitleAway"_s).toString(), u"Up, then Enter"_s);
         QVERIFY(!itemToJson(plain).contains(u"subtitleAway"_s));
+        // A one-time code: copied without a trace in the clipboard histories (GitHub #812).
+        const Item code = parseItem(parseObject(R"({"title":"481 207","copy":"481207","secret":true})"));
+        QVERIFY(code.secret && !item.secret);
+        QVERIFY(itemToJson(code).value(u"secret"_s).toBool());
+        const Effects copied = parseEffects(parseObject(R"({"effects":[{"type":"copy","text":"481207","secret":true},{"type":"copy","text":"c"}]})"));
+        QVERIFY(copied[0].secret && !copied[1].secret);
     }
 
     void itemMetadata()

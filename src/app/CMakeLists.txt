@@ -56,6 +56,8 @@ qt_add_executable(WinShun WIN32
     probes/PreviewWaiting.cpp
     probes/ClipScrollBench.cpp probes/ClipScrollBench.h
     probes/ArchivePreviewProbe.cpp probes/ArchivePreviewProbe.h
+    probes/PdfPreviewProbe.cpp probes/PdfPreviewProbe.h
+    probes/AudioPreviewProbe.cpp probes/AudioPreviewProbe.h
     probes/ContentPaneProbe.cpp probes/ContentPaneProbe.h
     probes/ForegroundMemoryProbe.cpp probes/ForegroundMemoryProbe.h
     probes/ForegroundUseProbe.cpp probes/ForegroundUseProbe.h
@@ -173,7 +175,7 @@ qt_add_executable(WinShun WIN32
     platform/Shell.cpp platform/Shell.h platform/ShellDialogs.cpp
     platform/ShellContextMenu.cpp platform/ShellContextMenu.h
     platform/ShellMenu.cpp platform/ShellMenu.h
-    platform/ShortcutCapture.cpp platform/ShortcutCapture.h
+    platform/ShortcutCapture.cpp platform/ShortcutCapture.h platform/ShortcutCaptureAside.cpp
     platform/SiteIcons.cpp platform/SiteIcons.h
     platform/ReadAhead.cpp platform/ReadAhead.h
     platform/RegistryWatch.cpp platform/RegistryWatch.h
@@ -275,12 +277,15 @@ set(qml_files
     qml/SoftShadow.qml
     qml/PreviewWindow.qml
     qml/PreviewBody.qml
+    qml/PdfPreview.qml
+    qml/PdfTextButton.qml
     qml/VideoPreview.qml
     qml/HoverTip.qml
     qml/HoverTipBody.qml
     qml/HoverTipWindow.qml
     qml/InfoDot.qml
     qml/FolderRows.qml
+    qml/NewestFoldersRow.qml
     qml/ShortcutTip.qml
     qml/Shortcuts.qml
     qml/SearchSyntax.qml
@@ -311,6 +316,7 @@ set(qml_files
     qml/DonateMoveDialog.qml
     qml/DonateSideKey.qml
     qml/NewWorkDialog.qml
+    qml/FadingLook.qml
     qml/WorkShortcuts.qml
     qml/SettingsSection.qml
     qml/SettingsSectionLead.qml
@@ -386,6 +392,7 @@ set(qml_files
     qml/PasteFileCard.qml
     qml/ScreenshotConfirm.qml
     qml/SettingsConfirm.qml
+    qml/SettingsNoResults.qml
     qml/SettingsNotice.qml
     qml/PointerNote.qml
 )
@@ -420,6 +427,7 @@ set(gleaning_images
     ${PROJECT_SOURCE_DIR}/resources/gleaning/avatar.png
     ${PROJECT_SOURCE_DIR}/resources/gleaning/winshun.png
     ${PROJECT_SOURCE_DIR}/resources/gleaning/macshun.png
+    ${PROJECT_SOURCE_DIR}/resources/gleaning/calip.png
     ${PROJECT_SOURCE_DIR}/resources/gleaning/postcard.png
     ${PROJECT_SOURCE_DIR}/resources/gleaning/ghxi.png
     ${PROJECT_SOURCE_DIR}/resources/gleaning/qq-group.svg
@@ -474,6 +482,8 @@ qt_add_qml_module(WinShun
         KeyPresser.cpp KeyPresser.h
         FilePreview.cpp FilePreview.h
         ArchiveRows.cpp ArchiveRows.h # the tree in the preview of an archive (#739)
+        PdfPageModel.cpp PdfPageModel.h # a PDF's pages in the preview (#813): where they are
+        PdfPageRenderer.cpp PdfPageRenderer.h # ... and their pictures
         MarkdownPreview.cpp MarkdownPreview.h
         QuickLook.cpp QuickLook.h # 空格预览 over File Explorer and the desktop
         VideoView.cpp VideoView.h # a video in the preview, by Windows' media engine
@@ -511,7 +521,8 @@ qt_add_qml_module(WinShun
         FolderSizes.cpp FolderSizes.h
         PanelColumns.cpp PanelColumns.h
         SettingsCommand.h
-        SettingsEditor.cpp SettingsEditorAi.cpp SettingsEditor.h
+        SettingsEditor.cpp SettingsEditorAi.cpp SettingsEditorFolders.cpp SettingsEditor.h
+        ReceivedFolders.cpp ReceivedFolders.h # where chat programs keep the files somebody sent
         Diagnostics.cpp Diagnostics.h
         DisplayDiagnostics.cpp DisplayDiagnostics.h # how Win顺 draws, for display problems (GitHub #70)
         platform/DisplaySetup.cpp platform/DisplaySetup.h # monitors, graphics switches, display events (#325)

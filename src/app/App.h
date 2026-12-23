@@ -294,8 +294,8 @@ private:
     bool settingsShown() const; // the settings window on show (it is kept, hidden, once made)
     void settingsFirstFrame(int opening); // after the first frame of an opening: what waited for it
     // The settings window put pages away: once their objects are gone, what
-    // they held goes back (and, closed, what the window draws with).
-    void settingsPagesWentAway(bool open);
+    // they held goes back.
+    void settingsPagesWentAway();
     bool showOnboarding(const StartOptions& options);
     void revealOnboarding(); // the guide's window up and in front
     void finishOnboarding(const StartOptions& options);
@@ -316,6 +316,7 @@ private:
     // 贴到屏幕 and 编辑 on pictures (`pictures`), a 设置 button on its card
     // (settingsWindow), Win顺's look (appearance).
     void updateScreenshotPlugin();
+    void updateCloudBackupPlugin();
     bool screenshotPluginOn() const; // installed, on and allowed: the screenshot history works
     // The plugin on and running that does `verb` ("pin", "edit") with
     // pictures; empty: none, and the entries are not offered.
@@ -533,6 +534,13 @@ private:
     // The taskbar button was clicked (`clicked`), or Win+S pressed: the
     // launcher over the taskbar, or away again.
     void toggleAtTaskbar(bool clicked);
+    void openWindowsSearch(); // Win+S while it is ours only because Win+Shift+S is (Settings::winShiftS)
+    // GitHub #820, for the screenshot plugin's settings (its tool win_shift_s): who has Win+Shift+S now,
+    // "windows", "busy" (Explorer restarting), "waiting" (for it to), "taken" (with Win+S, which opens
+    // Win顺), "lent" (for the plugin alone); taken for it, "failed" when the registry refuses; and back.
+    QString winShiftSState() const;
+    QString takeWinShiftS();
+    void giveBackWinShiftS();
     void startScreenClip(); // Win+Shift+S, which Explorer gives up with Win+S
     void applyTypeToSearch(); // typing in the Start menu, in Explorer, Ctrl+V there (TypeToSearch), as the settings say
     void applyQuickLook(); // 空格预览, as the settings say (applyTypeToSearch)
@@ -699,7 +707,7 @@ private:
     // (Settings::chooseDefaultIndexFolders), and saved.
     void takeDefaultIndexFolders();
     void refreshFolderStatuses(); // the chosen folders' cards in the settings window
-    void refreshPreferredFolders(); // which of 优先显示的文件夹 the index does not hold
+    void refreshIdleFolders(); // which of the folders chosen in 结果列表 the index does not hold
     // The launcher's notes about what lies outside the chosen folders (GitHub
     // #52): whether only they are indexed, which, and whether the note was closed.
     void tellLauncherFolders();

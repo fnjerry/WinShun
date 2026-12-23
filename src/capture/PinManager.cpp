@@ -1,5 +1,6 @@
 #include "PinManager.h"
 
+#include "PictureSave.h"
 #include "PictureWrite.h"
 #include "platform/Shell.h"
 
@@ -54,7 +55,10 @@ enum MenuCommand {
     CopyFileCommand,
     HangCommand,
     FrameCommand,
-    CollageCommand
+    CollageCommand,
+    PutAwayCommand,
+    PutOthersAwayCommand,
+    ShowPutAwayCommand
 };
 
 constexpr int kMoveGroupBase = 1000;
@@ -324,7 +328,7 @@ void PinManager::closeOthers(const PinWindow* keep)
 {
     std::vector<PinWindow*> others;
     for (const auto& p : m_pins) {
-        if (p.get() != keep && !p->groupHidden())
+        if (p.get() != keep && !p->groupHidden() && !p->putAway())
             others.push_back(p.get());
     }
     for (PinWindow* p : others)
@@ -482,6 +486,59 @@ void PinManager::setAllHidden(bool hidden)
     if (hidden)
         m_hints.stop();
     syncHints();
+}
+
+void PinManager::putAway(PinWindow* pin)
+{
+    if (!pin || !contains(pin))
+        return;
+    hintStop(pin);
+    pin->setPutAway(true);
+    syncHints();
+    if (noneInSight() && !m_noneLeftTold && m_callbacks.noneLeft) {
+        m_noneLeftTold = true;
+        m_callbacks.noneLeft();
+    }
+}
+
+void PinManager::putOthersAway(const PinWindow* keep)
+{
+    for (const auto& p : m_pins) {
+        if (p.get() == keep || p->groupHidden())
+            continue;
+        hintStop(p.get());
+        p->setPutAway(true);
+    }
+    syncHints();
+}
+
+int PinManager::putAwayCount() const
+{
+    return static_cast<int>(std::ranges::count_if(m_pins, [](const auto& p) { return p->putAway() && !p->groupHidden(); }));
+}
+
+void PinManager::showPutAway()
+{
+    for (const auto& p : m_pins) {
+        if (!p->groupHidden())
+            p->setPutAway(false);
+    }
+    if (m_hidden)
+        setAllHidden(false);
+    syncHints();
+}
+
+bool PinManager::noneInSight() const
+{
+    return m_hidden || (putAwayCount() > 0 && putAwayCount() == visiblePinCount());
+}
+
+void PinManager::toggleAll()
+{
+    if (noneInSight())
+        showPutAway();
+    else
+        setAllHidden(true);
 }
 
 void PinManager::restyle()
@@ -750,7 +807,7 @@ void PinManager::showMenu(PinWindow* pin, POINT at)
 
     auto all = command(0, tr("全部贴图"), 0xE8A9);
     all.children = {
-        command(HideAllCommand, m_hidden ? tr("显示全部贴图") : tr("隐藏全部贴图"), 0xE890),
+        command(HideAllCommand, noneInSight() ? tr("显示全部贴图") : tr("隐藏全部贴图"), 0xE890),
         command(AllTopmostCommand, tr("全部置顶"), 0xE718, allTopmost()),
     };
     if (m_groups.hasCustomGroups() && !m_groups.showingAll())
@@ -839,6 +896,12 @@ void PinManager::showMenu(PinWindow* pin, POINT at)
     }
     items.push_back(shell::MenuItem::separator());
     items.push_back(std::move(groupMenu));
+    items.push_back(command(PutAwayCommand, tr("隐藏"), 0xED1A));
+    const int away = putAwayCount();
+    items.push_back(command(PutOthersAwayCommand, tr("隐藏其他"), 0xED1A, false, visiblePinCount() - away > 1));
+    if (away > 0)
+        items.push_back(command(ShowPutAwayCommand, tr("显示隐藏的贴图（%1）").arg(away), 0xE890));
+    items.push_back(shell::MenuItem::separator());
     items.push_back(command(CloseCommand, tr("关闭") + hint(KeyAction::PinClose), 0xE8BB));
     items.push_back(command(CloseOthersCommand, tr("关闭其他"), 0xE8BB));
     items.push_back(std::move(all));
@@ -888,32 +951,22 @@ void PinManager::showMenu(PinWindow* pin, POINT at)
     case SavePdfCommand: {
         const bool pdf = chosen == SavePdfCommand;
         const QString source = pin->sourcePath();
-        const std::vector<shell::SaveFileFilter> filters {
-            {tr("PNG 图片"), u"*.png"_s, u"png"_s},
-            {tr("PDF 文档"), u"*.pdf"_s, u"pdf"_s},
-            {tr("JPEG 图片"), u"*.jpg;*.jpeg"_s, u"jpg"_s},
-            {tr("BMP 图片"), u"*.bmp"_s, u"bmp"_s},
-            {tr("TIFF 图片"), u"*.tif;*.tiff"_s, u"tiff"_s},
-        };
-        int filterIndex = 0;
-        if (pdf) {
-            filterIndex = 1;
-        } else if (!source.isEmpty()) {
+        const SavePrefs prefs = m_callbacks.savePrefs ? m_callbacks.savePrefs() : SavePrefs();
+        SaveFormat format = pdf ? SaveFormat::Pdf : source.isEmpty() ? prefs.format : SaveFormat::Png;
+        if (!pdf && !source.isEmpty()) { // as the file it came from
             const QString suffix = QFileInfo(source).suffix().toLower();
             if (suffix == u"jpg" || suffix == u"jpeg" || suffix == u"jpe" || suffix == u"jfif")
-                filterIndex = 2;
+                format = SaveFormat::Jpeg;
+            else if (suffix == u"webp")
+                format = SaveFormat::Webp;
             else if (suffix == u"bmp" || suffix == u"dib")
-                filterIndex = 3;
+                format = SaveFormat::Bmp;
             else if (suffix == u"tif" || suffix == u"tiff")
-                filterIndex = 4;
+                format = SaveFormat::Tiff;
         }
-        const QString nameFormat = m_callbacks.saveNameFormat ? m_callbacks.saveNameFormat() : QString();
-        const QString baseName = source.isEmpty()
-            ? QFileInfo(screenshotFileName(QDateTime::currentDateTime(), {}, nameFormat, pin->image().size())).completeBaseName()
-            : QFileInfo(source).completeBaseName();
-        const QString name = baseName + u'.' + filters[static_cast<std::size_t>(filterIndex)].extension;
-        const QString title = pdf ? tr("保存为 PDF") : tr("另存为");
-        const QString path = shell::pickSaveFile(hwnd, title, name, filters, filterIndex);
+        const QString path = choosePictureSavePath(hwnd, pdf ? tr("保存为 PDF") : tr("另存为"), format,
+            source.isEmpty() ? QString() : QFileInfo(source).completeBaseName(),
+            prefs.nameFormat, pin->image().size());
         if (!path.isEmpty() && m_callbacks.save && std::ranges::find(m_pins, pin, &std::unique_ptr<PinWindow>::get) != m_pins.end())
             m_callbacks.save(pin->image(), path);
         break;
@@ -998,7 +1051,16 @@ void PinManager::showMenu(PinWindow* pin, POINT at)
         closeAll();
         break;
     case HideAllCommand:
-        setAllHidden(!m_hidden);
+        toggleAll();
+        break;
+    case PutAwayCommand:
+        putAway(pin);
+        break;
+    case PutOthersAwayCommand:
+        putOthersAway(pin);
+        break;
+    case ShowPutAwayCommand:
+        showPutAway();
         break;
     case AllTopmostCommand:
         setAllTopmost(!allTopmost());
